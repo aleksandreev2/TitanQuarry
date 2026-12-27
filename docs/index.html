@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="See TitanQuarry in Minecraft, download the Forge mod for 1.20.1 and explore all 17 crafting recipes.">
+<meta property="og:title" content="TitanQuarry · Minecraft Java 1.20.1">
+<meta property="og:image" content="https://aleksandreev2.github.io/TitanQuarry/media/quarry.png">
+<title>TitanQuarry · Forge 1.20.1</title>
+<link rel="stylesheet" href="site.css">
+<script defer src="workshop.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="TitanQuarry">
+  <a class="brand" href="#footage">TitanQuarry</a>
+  <a href="#recipes" data-label="recipes">Recipes</a>
+  <a id="guide" href="https://github.com/aleksandreev2/TitanQuarry/blob/main/docs/GUIDE.md" data-label="guide">Field guide</a>
+  <a href="https://github.com/aleksandreev2/TitanQuarry">GitHub</a>
+  <select id="lang" aria-label="Language">
+    <option value="en">English</option><option value="ru">Русский</option>
+    <option value="es">Español</option><option value="hy">Հայերեն</option>
+  </select>
+</nav></header>
+<main class="wrap">
+  <section id="footage" aria-labelledby="title">
+    <div class="intro">
+      <p class="tag">Minecraft Java 1.20.1 &nbsp; / &nbsp; Forge</p>
+      <h1 id="title">TitanQuarry</h1>
+      <p data-label="lead">Place one core and watch a quarry unfold. Dig down, tunnel into a cliff or drill straight up.</p>
+      <a class="download" href="https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.3/TitanQuarry-1.20.1-0.15.0-rc.3.jar" data-label="download">Download mod</a>
+      <a class="version" href="https://github.com/aleksandreev2/TitanQuarry/releases/tag/v0.15.0-rc.3">0.15.0-rc.3 · JAR · 1.57 MiB</a>
+      <a class="install" href="#install" data-label="how">How to install</a>
+    </div>
+    <div class="gallery">
+      <div class="screen">
+        <video id="video" controls muted playsinline loop preload="metadata" poster="media/quarry.png" src="media/deployment.mp4" aria-label="TitanQuarry"></video>
+        <img hidden id="still" alt="">
+      </div>
+      <div class="tabs" id="shots">
+        <button data-media="deployment.mp4" data-label="deploy" aria-pressed="true">Deployment</button>
+        <button data-media="industry.mp4" data-label="industry" aria-pressed="false">Machinery</button>
+        <button data-media="tunnel.png" data-label="tunnel" aria-pressed="false">Tunnel</button>
+        <button data-media="drill.png" data-label="drill" aria-pressed="false">Drill</button>
+        <button data-media="mechanic.png" data-label="mechanic" aria-pressed="false">Mechanic</button>
+      </div>
+    </div>
+  </section>
+  <section id="recipes" aria-labelledby="workshop">
+    <div class="heading"><h2 id="workshop" data-label="workshop">Crafting workshop</h2>
+      <a id="all" href="https://github.com/aleksandreev2/TitanQuarry/blob/main/docs/RECIPES.md" data-label="all">All 17 recipes</a></div>
+    <div class="tabs categories">
+      <button data-group="machines" data-label="machines" aria-pressed="true">Quarries</button>
+      <button data-group="gear" data-label="gear" aria-pressed="false">Equipment</button>
+      <button data-group="upgrades" data-label="upgrades" aria-pressed="false">Upgrades</button>
+      <button data-group="storage" data-label="storage" aria-pressed="false">Storage</button>
+    </div>
+    <div class="bench">
+      <div id="items"></div>
+      <div class="pattern">
+        <div id="grid"><img id="recipe" src="recipes/mini_quarry.png" alt="Mini Titan" width="652" height="404"></div>
+      </div>
+      <div class="details">
+        <h3 id="item" aria-live="polite">Mini Titan</h3>
+        <p id="stats"></p>
+        <div id="materials"></div>
+        <p class="hint" data-label="hint">Choose an ingredient to highlight its slots.</p>
+      </div>
+    </div>
+    <noscript><a href="https://github.com/aleksandreev2/TitanQuarry/blob/main/docs/RECIPES.md">Open the illustrated recipes on GitHub</a></noscript>
+  </section>
+  <section id="install" aria-labelledby="install-title">
+    <h2 id="install-title" data-label="how">How to install</h2>
+    <div>
+      <p data-label="setup"></p>
+      <p data-label="first"></p>
+      <a href="https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html">Minecraft Forge 47.4.32</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a href="https://github.com/aleksandreev2/TitanQuarry/blob/main/LICENSE" data-label="license">Non-commercial license</a>
+  <span data-label="disclaimer">Unofficial Minecraft mod. Neither approved by nor affiliated with Mojang or Microsoft.</span>
+  <a href="https://github.com/aleksandreev2/TitanQuarry/issues" data-label="issues">Report an issue</a>
+</div></footer>
+</body>
+</html>
