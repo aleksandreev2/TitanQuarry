@@ -1,0 +1,50 @@
+# Building TitanQuarry
+
+Use **JDK 17** and run the commands from the repository root. The Gradle wrapper
+downloads Gradle, Forge 47.4.32 for Minecraft 1.20.1 and any extra toolchains
+on the first build. On Windows, replace `./gradlew` with `.\gradlew.bat`.
+
+## Build the mod
+
+```sh
+./gradlew clean build
+```
+
+This runs the JUnit tests and remaps the mod for Forge. Install the following file
+in the profile’s `mods` directory. Keep the `-unobfuscated.jar` for development.
+
+```text
+build/libs/TitanQuarry-1.20.1-0.15.0-rc.3.jar
+```
+
+On Windows, run `.\build-titan.ps1` in PowerShell if Java has trouble with
+non-ASCII paths. It builds in a fresh temporary directory and copies only the
+remapped JAR back to `build/libs`.
+
+**Build releases without `-PgameTests`, `-Pbenchmark` or `-Ppreview`.**
+These switches add test or recording code to the main source set.
+
+## Run checks
+
+| Command | What to check |
+| --- | --- |
+| `./gradlew test` | JUnit report in `build/reports/tests/test/index.html` |
+| `./gradlew runGameTestServer -PgameTests` | Forge GameTests in a flat world under `build/titan-gametest` |
+| `./gradlew clean runGameTestServer -Pbenchmark` | Storage and fleet timings under `Titan benchmark` and `Titan fleet` in the log. Use HotSpot JDK 17. |
+| `./gradlew runClient` | Interactive development client with its own `run/` directory |
+
+## Preview a scene
+
+```sh
+./gradlew runClient -Ppreview -Pdeploy
+```
+
+This opens a fresh test world, checks frame clearance and drilling, writes
+`run/deploy-*.png` and exits. Replace `-Pdeploy` with `-Pslope` for uneven terrain,
+`-Pflood` for drainage, `-Pintro` for onboarding or `-Plocales` for translations.
+
+Use `-Pworkshop` instead of `-Pdeploy` to capture the 17 live recipe grids
+from the in-game workshop as `run/workshop-*.png`.
+
+For a 12-second deployment capture, append `-Precord`. Leave the window at
+1280 × 720 and allow 2.5 GiB for the 720 raw frames in `run/titan-deploy.rgba`.

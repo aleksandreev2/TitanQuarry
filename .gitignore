@@ -7,6 +7,7 @@ run/
 out/
 logs/
 release/
+concepts/
 demo/0.9.0/review/
 demo/0.9.0/Titan-Mug.blend
 .env
