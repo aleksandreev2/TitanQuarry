@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "DPD",
+    "OTO",
+    "GNG"
+  ],
+  "key": {
+    "D": { "item": "minecraft:diamond_block" },
+    "P": { "item": "minecraft:sticky_piston" },
+    "O": { "item": "minecraft:observer" },
+    "T": { "item": "titan:quarry" },
+    "G": { "item": "minecraft:gold_block" },
+    "N": { "item": "minecraft:netherite_ingot" }
+  },
+  "result": { "item": "titan:super_quarry" }
+}

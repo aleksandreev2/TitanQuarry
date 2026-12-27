@@ -1,0 +1,99 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '7.0.42'
+    id 'net.minecraftforge.renamer' version '1.1.8'
+}
+
+version = '1.20.1-0.15.0-rc.3'
+apply from: 'src/localization/regions.gradle'
+group = 'dev.titan'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDir.convention layout.projectDirectory.dir('run')
+            args '--mixin.config', 'titan.mixins.json'
+            systemProperty 'forge.enabledGameTestNamespaces', 'titan'
+        }
+        register('client') {
+            if (project.hasProperty('preview') && project.hasProperty('workshop')) systemProperty 'titan.workshop', 'true'
+            if (project.hasProperty('preview') && project.hasProperty('deploy')) systemProperty 'titan.deploy', 'true'
+            if (project.hasProperty('preview') && project.hasProperty('flood')) systemProperty 'titan.flood', 'true'
+            if (project.hasProperty('preview') && project.hasProperty('intro')) systemProperty 'titan.intro', project.property('intro').toString()
+            if (project.hasProperty('preview') && project.hasProperty('locales')) systemProperty 'titan.locales', project.property('locales').toString()
+            if (project.hasProperty('preview') && project.hasProperty('capacity')) systemProperty 'titan.capacity', 'true'
+            if (project.hasProperty('preview') && project.hasProperty('slope')) systemProperty 'titan.slope', 'true'
+            if (project.hasProperty('preview') && project.hasProperty('tablet')) systemProperty 'titan.tablet', 'true'
+            if (project.hasProperty('preview') && project.hasProperty('industry')) {
+                systemProperty 'titan.industry', 'true'
+            }
+            if (project.hasProperty('preview') && project.hasProperty('guide')) {
+                systemProperty 'titan.guide', 'true'
+            }
+            if (project.hasProperty('preview') && project.hasProperty('beer')) {
+                systemProperty 'titan.beer', 'true'
+            }
+            if (project.hasProperty('preview') && project.hasProperty('bounds')) {
+                systemProperty 'titan.bounds', 'true'
+            }
+            if (project.hasProperty('preview') && project.hasProperty('service')) {
+                systemProperty 'titan.service', 'true'
+            }
+            if (project.hasProperty('preview') && project.hasProperty('tiers')) {
+                systemProperty 'titan.tiers', 'true'
+            }
+            if (project.hasProperty('preview') && project.hasProperty('record')) {
+                systemProperty 'titan.record', 'true'
+            }
+        }
+        register('gameTestServer') {
+            workingDir.set layout.buildDirectory.dir('titan-gametest')
+        }
+    }
+}
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+dependencies {
+    implementation minecraft.dependency('net.minecraftforge:forge:1.20.1-47.4.32')
+    testImplementation 'junit:junit:4.13.2'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('jar', Jar) {
+    from(['LICENSE', 'THIRD_PARTY_NOTICES.md']) { into 'META-INF' }
+    archiveClassifier = 'unobfuscated'
+    manifest.attributes('MixinConfigs': 'titan.mixins.json')
+}
+renamer.mappings.from minecraft.dependency.toSrgFile
+renamer.classes(tasks.named('jar', Jar)) { archiveClassifier = '' }
+tasks.named('assemble') { dependsOn 'renameJar' }
+if (project.hasProperty('gameTests') || project.hasProperty('benchmark')) {
+    sourceSets.main.java.srcDir(project.hasProperty('benchmark') ? 'src/benchmark/java' : 'src/gametest/java')
+    sourceSets.main.resources.srcDir 'src/gametest/resources'
+    // Forge 1.20.1 uses dedicated server settings, but places every test at Y=-60.
+    // A normal world's aquifers can flood a test from outside its structure.
+    def testWorld = layout.buildDirectory.dir('titan-gametest')
+    tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+        doFirst {
+            def settings = testWorld.get().file('server.properties').asFile
+            settings.parentFile.mkdirs()
+            settings.text = 'level-type=minecraft:flat\nlevel-seed=1201\ngenerate-structures=false\n' +
+                'generator-settings={"biome":"minecraft:plains","layers":[' +
+                '{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},' +
+                '{"block":"minecraft:grass_block","height":1}]}\n'
+        }
+    }
+}
+if (project.hasProperty('preview')) {
+    sourceSets.main.java.srcDir 'src/preview/java'
+}
+tasks.named('test', Test) {
+    useJUnit()
+    enableAssertions = true
+    testLogging { events 'passed', 'failed' }
+}

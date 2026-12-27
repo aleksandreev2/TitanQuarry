@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["WSW", " B "],
+  "key": {
+    "W": { "item": "minecraft:wheat" },
+    "S": { "item": "minecraft:sugar" },
+    "B": { "type": "forge:partial_nbt", "item": "minecraft:potion", "nbt": { "Potion": "minecraft:water" } }
+  },
+  "result": { "item": "titan:beer" }
+}

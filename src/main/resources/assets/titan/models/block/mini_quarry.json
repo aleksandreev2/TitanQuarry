@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "titan:block/mini_quarry_side",
+    "north": "titan:block/mini_quarry_side",
+    "south": "titan:block/mini_quarry_front",
+    "west": "titan:block/mini_quarry_side",
+    "east": "titan:block/mini_quarry_side",
+    "up": "titan:block/mini_quarry_cap",
+    "down": "titan:block/mini_quarry_cap"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "titan:quarry",
+    "titan:mini_quarry",
+    "titan:super_quarry",
+    "titan:colossus",
+    "titan:creative_quarry"
+  ]
+}

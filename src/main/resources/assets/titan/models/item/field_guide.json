@@ -1,0 +1,83 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": { "particle": "titan:item/field_guide" },
+  "base": {
+    "textures": { "cover": "titan:item/guide_cover", "particle": "titan:item/field_guide" },
+    "display": {
+      "thirdperson_righthand": { "rotation": [66, 0, 0], "translation": [0, 2.5, 0], "scale": [0.58, 0.58, 0.58] },
+      "thirdperson_lefthand": { "rotation": [66, 0, 0], "translation": [0, 2.5, 0], "scale": [0.58, 0.58, 0.58] },
+      "ground": { "rotation": [20, 0, 0], "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5] },
+      "fixed": { "scale": [0.82, 0.82, 0.82] }
+    },
+    "elements": [
+      {
+        "name": "Front board", "from": [2,0.5,9.05], "to": [14,15.5,9.5],
+        "faces": {
+          "south": { "uv": [0,0,6,7.5], "texture": "#cover" },
+          "north": { "uv": [8,0,14,7.5], "texture": "#cover" },
+          "east": { "uv": [2.5,10.5,10,11], "rotation": 90, "texture": "#cover" },
+          "up": { "uv": [2.5,10.5,10,11], "texture": "#cover" },
+          "down": { "uv": [2.5,10.5,10,11], "texture": "#cover" }
+        }
+      },
+      {
+        "name": "Back board", "from": [2,0.5,6.5], "to": [14,15.5,6.95],
+        "faces": {
+          "north": { "uv": [8,0,14,7.5], "texture": "#cover" },
+          "south": { "uv": [8,0,14,7.5], "texture": "#cover" },
+          "east": { "uv": [2.5,10.5,10,11], "rotation": 90, "texture": "#cover" },
+          "up": { "uv": [2.5,10.5,10,11], "texture": "#cover" },
+          "down": { "uv": [2.5,10.5,10,11], "texture": "#cover" }
+        }
+      },
+      {
+        "name": "Paper", "from": [2.8,0.84,6.95], "to": [13.67,15.16,9.05],
+        "faces": {
+          "east": { "uv": [2.5,8,10,10], "rotation": 90, "texture": "#cover" },
+          "up": { "uv": [2.5,8,10,10], "texture": "#cover" },
+          "down": { "uv": [2.5,8,10,10], "texture": "#cover" }
+        }
+      },
+      {
+        "name": "Binding", "from": [1.65,0.48,6.37], "to": [3.18,15.52,9.63],
+        "faces": {
+          "west": { "uv": [0,8,2,15.5], "texture": "#cover" },
+          "north": { "uv": [0,8,1,15.5], "texture": "#cover" },
+          "south": { "uv": [1,8,2,15.5], "texture": "#cover" },
+          "east": { "uv": [1.75,8,2,15.5], "texture": "#cover" },
+          "up": { "uv": [15,0.25,15.5,0.75], "texture": "#cover" },
+          "down": { "uv": [15,0.25,15.5,0.75], "texture": "#cover" }
+        }
+      },
+      {
+        "name": "Ribbon", "from": [7.2,-1.2,7.89], "to": [8.55,0.85,8.12],
+        "faces": {
+          "north": { "uv": [2.5,11.5,3.75,14], "texture": "#cover" },
+          "south": { "uv": [2.5,11.5,3.75,14], "texture": "#cover" },
+          "east": { "uv": [3.5,11.5,3.75,14], "texture": "#cover" },
+          "west": { "uv": [3.5,11.5,3.75,14], "texture": "#cover" },
+          "down": { "uv": [2.5,13.75,3.75,14], "texture": "#cover" }
+        }
+      },
+      {
+        "name": "Clasp", "from": [11.78,7,6.38], "to": [14.28,9,9.75],
+        "faces": {
+          "south": { "uv": [4,11.5,5.5,12.75], "texture": "#cover" },
+          "north": { "uv": [4,11.5,5.5,12.75], "texture": "#cover" },
+          "east": { "uv": [4,11.5,5.5,12.75], "texture": "#cover" },
+          "up": { "uv": [15,0.25,15.5,0.75], "texture": "#cover" },
+          "down": { "uv": [15,0.25,15.5,0.75], "texture": "#cover" },
+          "west": { "uv": [15,0.25,15.5,0.75], "texture": "#cover" }
+        }
+      }
+    ]
+  },
+  "perspectives": {
+    "gui": {
+      "loader": "forge:item_layers",
+      "textures": { "layer0": "titan:item/field_guide", "particle": "titan:item/field_guide" },
+      "gui_light": "front"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "dev.titan.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["FrameCollisionMixin", "SlotLimitMixin", "StackCountMixin", "StackPacketMixin", "ItemLimitMixin",
+    "ContainerLimitMixin", "HandlerLimitMixin", "DropLimitMixin", "CreativeLimitMixin", "BulkDropMixin",
+    "HopperLimitMixin"],
+  "client": ["StackLabelMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

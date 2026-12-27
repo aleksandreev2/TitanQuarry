@@ -1,0 +1,60 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "titan:item/tablet"
+  },
+  "base": {
+    "loader": "forge:obj",
+    "model": "titan:models/item/tablet.obj",
+    "automatic_culling": false,
+    "shade_quads": true,
+    "flip_v": true,
+    "emissive_ambient": true,
+    "textures": {
+      "skin": "titan:item/enamel",
+      "screen": "titan:item/tablet_screen",
+      "particle": "titan:item/tablet"
+    },
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [-13, -20, -4],
+        "translation": [-2.12, 4.86, -2.6],
+        "scale": [0.635, 0.635, 0.635]
+      },
+      "firstperson_lefthand": {
+        "rotation": [-13, -20, -4],
+        "translation": [-2.12, 4.86, -2.6],
+        "scale": [0.635, 0.635, 0.635]
+      },
+      "thirdperson_righthand": {
+        "rotation": [56, -12, 0],
+        "translation": [-4.8, 1.3, -0.32],
+        "scale": [0.64, 0.64, 0.64]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [56, -12, 0],
+        "translation": [-4.8, 1.3, -0.32],
+        "scale": [0.64, 0.64, 0.64]
+      },
+      "ground": {
+        "rotation": [15, 8, 0],
+        "translation": [0, 2.2, 0],
+        "scale": [0.58, 0.58, 0.58]
+      },
+      "fixed": {
+        "scale": [0.84, 0.84, 0.84]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "loader": "forge:item_layers",
+      "textures": {
+        "layer0": "titan:item/tablet",
+        "particle": "titan:item/tablet"
+      },
+      "gui_light": "front"
+    }
+  }
+}

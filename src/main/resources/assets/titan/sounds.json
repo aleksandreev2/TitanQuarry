@@ -1,0 +1,74 @@
+{
+  "machine.drive": {
+    "subtitle": "titan.subtitle.drive",
+    "sounds": [
+      {
+        "name": "titan:industry/drive",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "machine.drill": {
+    "subtitle": "titan.subtitle.drill",
+    "sounds": [
+      {
+        "name": "titan:industry/drill",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "machine.winch": {
+    "subtitle": "titan.subtitle.winch",
+    "sounds": [
+      {
+        "name": "titan:industry/winch",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "machine.start": {
+    "subtitle": "titan.subtitle.start",
+    "sounds": [
+      {
+        "name": "titan:industry/start",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "machine.lock": {
+    "subtitle": "titan.subtitle.lock",
+    "sounds": [
+      {
+        "name": "titan:industry/lock",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "machine.vent": {
+    "subtitle": "titan.subtitle.vent",
+    "sounds": [
+      {
+        "name": "titan:industry/vent",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "machine.breakdown": {
+    "subtitle": "titan.subtitle.breakdown",
+    "sounds": [
+      {
+        "name": "titan:industry/breakdown",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "machine.turbine": {
+    "subtitle": "titan.subtitle.turbine",
+    "sounds": [
+      {
+        "name": "titan:industry/turbine",
+        "attenuation_distance": 32
+      }
+    ]
+  }
+}

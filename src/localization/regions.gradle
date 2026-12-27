@@ -1,0 +1,39 @@
+// Java 1.20.1 falls back to en_us, not to es_es, when a regional file is absent.
+// Keep the common Spanish text in one dictionary. Inflect articles and plurals with the nouns.
+def regions = [
+    es_ar: ['balde de lava','madre','crafteo','Shift','Apuro','stacks'],
+    es_cl: ['balde con lava','base','crafteo','Shift','Apuro minero','pilas'],
+    es_ec: ['cubeta de lava','base','trabajo','Shift','Prisa minera','pilas'],
+    es_mx: ['cubeta de lava','madre','trabajo','Mayús','Prisa minera','pilas'],
+    es_uy: ['balde de lava','madre','crafteo','Shift','Apuro','pilas'],
+    es_ve: ['balde con lava','base','crafteo','Mayús','Prisa minera','stacks']
+]
+
+tasks.named('processResources') {
+    inputs.file('src/localization/regions.gradle')
+    regions.each { code,terms ->
+        def (lava,rock,bench,shift,haste,stacks)=terms
+        def bucket=lava.split(' ')[0]
+        def chest=code=='es_uy' || code=='es_ve'
+        from('src/main/resources/assets/titan/lang/es_es.json') {
+            into 'assets/titan/lang'
+            rename { code + '.json' }
+            filteringCharset='UTF-8'
+            filter { String line ->
+                String s=line.replace('cubo con lava',lava).replace('cubo',bucket)
+                    .replace('Piedra base','Piedra '+rock).replace('piedra base','piedra '+rock)
+                    .replace('mesa de trabajo','mesa de '+bench).replace('Mayús',shift)
+                    .replace('Prisa minera',haste).replace('Náusea','Náuseas')
+                    .replace('trucos','comandos')
+                if(bucket=='cubeta') s=s.replace('un cubeta','una cubeta').replace('el cubeta','la cubeta')
+                if(chest) s=s.replace('cofres','baúles').replace('cofre','baúl')
+                if(code!='es_ve') s=s.replace('las menas','los minerales').replace('Las menas','Los minerales')
+                if(stacks=='stacks') s=s.replace('las pilas','los stacks').replace('Las pilas','Los stacks')
+                    .replace('Divídelas antes de moverlas','Divídelos antes de moverlos')
+                    .replace('una pila','un stack').replace('de pila','de stack')
+                    .replace('27 pilas','27 stacks').replace('Pilas','Stacks')
+                return s
+            }
+        }
+    }
+}

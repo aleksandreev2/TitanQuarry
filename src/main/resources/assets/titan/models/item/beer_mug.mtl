@@ -1,0 +1,310 @@
+newmtl metal_435263
+Ka 0 0 0
+Kd 0.26275 0.32157 0.38824
+map_Kd #skin
+
+newmtl metal_73919f
+Ka 0 0 0
+Kd 0.45098 0.56863 0.62353
+map_Kd #skin
+
+newmtl metal_a3c5ce
+Ka 0 0 0
+Kd 0.63922 0.77255 0.80784
+map_Kd #skin
+
+newmtl metal_ecffff
+Ka 0 0 0
+Kd 0.92549 1.00000 1.00000
+map_Kd #skin
+
+newmtl metal_96b8c2
+Ka 0 0 0
+Kd 0.58824 0.72157 0.76078
+map_Kd #skin
+
+newmtl metal_cae8e8
+Ka 0 0 0
+Kd 0.79216 0.90980 0.90980
+map_Kd #skin
+
+newmtl metal_efffff
+Ka 0 0 0
+Kd 0.93725 1.00000 1.00000
+map_Kd #skin
+
+newmtl metal_ffffff
+Ka 0 0 0
+Kd 1.00000 1.00000 1.00000
+map_Kd #skin
+
+newmtl metal_684127
+Ka 0 0 0
+Kd 0.40784 0.25490 0.15294
+map_Kd #skin
+
+newmtl metal_832b09
+Ka 0 0 0
+Kd 0.51373 0.16863 0.03529
+map_Kd #skin
+
+newmtl metal_a64106
+Ka 0 0 0
+Kd 0.65098 0.25490 0.02353
+map_Kd #skin
+
+newmtl metal_cc690b
+Ka 0 0 0
+Kd 0.80000 0.41176 0.04314
+map_Kd #skin
+
+newmtl metal_fff0a4
+Ka 0 0 0
+Kd 1.00000 0.94118 0.64314
+map_Kd #skin
+
+newmtl metal_bb4807
+Ka 0 0 0
+Kd 0.73333 0.28235 0.02745
+map_Kd #skin
+
+newmtl metal_ce5e08
+Ka 0 0 0
+Kd 0.80784 0.36863 0.03137
+map_Kd #skin
+
+newmtl metal_ed9316
+Ka 0 0 0
+Kd 0.92941 0.57647 0.08627
+map_Kd #skin
+
+newmtl metal_ffe586
+Ka 0 0 0
+Kd 1.00000 0.89804 0.52549
+map_Kd #skin
+
+newmtl metal_df6908
+Ka 0 0 0
+Kd 0.87451 0.41176 0.03137
+map_Kd #skin
+
+newmtl metal_f4910c
+Ka 0 0 0
+Kd 0.95686 0.56863 0.04706
+map_Kd #skin
+
+newmtl metal_ffbd22
+Ka 0 0 0
+Kd 1.00000 0.74118 0.13333
+map_Kd #skin
+
+newmtl metal_fff8b8
+Ka 0 0 0
+Kd 1.00000 0.97255 0.72157
+map_Kd #skin
+
+newmtl metal_ed830c
+Ka 0 0 0
+Kd 0.92941 0.51373 0.04706
+map_Kd #skin
+
+newmtl metal_ffb41a
+Ka 0 0 0
+Kd 1.00000 0.70588 0.10196
+map_Kd #skin
+
+newmtl metal_ffcf49
+Ka 0 0 0
+Kd 1.00000 0.81176 0.28627
+map_Kd #skin
+
+newmtl metal_ffffc4
+Ka 0 0 0
+Kd 1.00000 1.00000 0.76863
+map_Kd #skin
+
+newmtl metal_ffe884
+Ka 0 0 0
+Kd 1.00000 0.90980 0.51765
+map_Kd #skin
+
+newmtl metal_422735
+Ka 0 0 0
+Kd 0.25882 0.15294 0.20784
+map_Kd #skin
+
+newmtl metal_873820
+Ka 0 0 0
+Kd 0.52941 0.21961 0.12549
+map_Kd #skin
+
+newmtl metal_bb6722
+Ka 0 0 0
+Kd 0.73333 0.40392 0.13333
+map_Kd #skin
+
+newmtl metal_ffb63c
+Ka 0 0 0
+Kd 1.00000 0.71373 0.23529
+map_Kd #skin
+
+newmtl metal_ffde80
+Ka 0 0 0
+Kd 1.00000 0.87059 0.50196
+map_Kd #skin
+
+newmtl metal_ffd172
+Ka 0 0 0
+Kd 1.00000 0.81961 0.44706
+map_Kd #skin
+
+newmtl metal_66381b
+Ka 0 0 0
+Kd 0.40000 0.21961 0.10588
+map_Kd #skin
+
+newmtl metal_45313a
+Ka 0 0 0
+Kd 0.27059 0.19216 0.22745
+map_Kd #skin
+
+newmtl metal_fff1b2
+Ka 0 0 0
+Kd 1.00000 0.94510 0.69804
+map_Kd #skin
+
+newmtl metal_fcffff
+Ka 0 0 0
+Kd 0.98824 1.00000 1.00000
+map_Kd #skin
+
+newmtl metal_758d9a
+Ka 0 0 0
+Kd 0.45882 0.55294 0.60392
+map_Kd #skin
+
+newmtl metal_becfd4
+Ka 0 0 0
+Kd 0.74510 0.81176 0.83137
+map_Kd #skin
+
+newmtl metal_f6ffff
+Ka 0 0 0
+Kd 0.96471 1.00000 1.00000
+map_Kd #skin
+
+newmtl metal_cde7ea
+Ka 0 0 0
+Kd 0.80392 0.90588 0.91765
+map_Kd #skin
+
+newmtl metal_95acb9
+Ka 0 0 0
+Kd 0.58431 0.67451 0.72549
+map_Kd #skin
+
+newmtl metal_708598
+Ka 0 0 0
+Kd 0.43922 0.52157 0.59608
+map_Kd #skin
+
+newmtl metal_466078
+Ka 0 0 0
+Kd 0.27451 0.37647 0.47059
+map_Kd #skin
+
+newmtl metal_7697ad
+Ka 0 0 0
+Kd 0.46275 0.59216 0.67843
+map_Kd #skin
+
+newmtl metal_accbd3
+Ka 0 0 0
+Kd 0.67451 0.79608 0.82745
+map_Kd #skin
+
+newmtl metal_edf8ff
+Ka 0 0 0
+Kd 0.92941 0.97255 1.00000
+map_Kd #skin
+
+newmtl metal_4c3133
+Ka 0 0 0
+Kd 0.29804 0.19216 0.20000
+map_Kd #skin
+
+newmtl metal_ce7625
+Ka 0 0 0
+Kd 0.80784 0.46275 0.14510
+map_Kd #skin
+
+newmtl metal_ffe293
+Ka 0 0 0
+Kd 1.00000 0.88627 0.57647
+map_Kd #skin
+
+newmtl metal_62341f
+Ka 0 0 0
+Kd 0.38431 0.20392 0.12157
+map_Kd #skin
+
+newmtl metal_a74f18
+Ka 0 0 0
+Kd 0.65490 0.30980 0.09412
+map_Kd #skin
+
+newmtl metal_ffd778
+Ka 0 0 0
+Kd 1.00000 0.84314 0.47059
+map_Kd #skin
+
+newmtl metal_db8422
+Ka 0 0 0
+Kd 0.85882 0.51765 0.13333
+map_Kd #skin
+
+newmtl metal_29323c
+Ka 0 0 0
+Kd 0.16078 0.19608 0.23529
+map_Kd #skin
+
+newmtl metal_ffcf56
+Ka 0 0 0
+Kd 1.00000 0.81176 0.33725
+map_Kd #skin
+
+newmtl metal_ffb532
+Ka 0 0 0
+Kd 1.00000 0.70980 0.19608
+map_Kd #skin
+
+newmtl metal_ffe2aa
+Ka 0 0 0
+Kd 1.00000 0.88627 0.66667
+map_Kd #skin
+
+newmtl metal_fff3ce
+Ka 0 0 0
+Kd 1.00000 0.95294 0.80784
+map_Kd #skin
+
+newmtl metal_f4c482
+Ka 0 0 0
+Kd 0.95686 0.76863 0.50980
+map_Kd #skin
+
+newmtl metal_fff5d6
+Ka 0 0 0
+Kd 1.00000 0.96078 0.83922
+map_Kd #skin
+
+newmtl metal_ffffeb
+Ka 0 0 0
+Kd 1.00000 1.00000 0.92157
+map_Kd #skin
+
+newmtl metal_ffda66
+Ka 0 0 0
+Kd 1.00000 0.85490 0.40000
+map_Kd #skin
+

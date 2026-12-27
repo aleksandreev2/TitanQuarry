@@ -1,0 +1,60 @@
+newmtl metal_272835
+Ka 0 0 0
+Kd 0.15294 0.15686 0.20784
+map_Kd #skin
+
+newmtl metal_8495a1
+Ka 0 0 0
+Kd 0.51765 0.58431 0.63137
+map_Kd #skin
+
+newmtl metal_485263
+Ka 0 0 0
+Kd 0.28235 0.32157 0.38824
+map_Kd #skin
+
+newmtl metal_141321
+Ka 0 0 0
+Kd 0.07843 0.07451 0.12941
+map_Kd #skin
+
+newmtl metal_d3e6e5
+Ka 0 0 0
+Kd 0.82745 0.90196 0.89804
+map_Kd #skin
+
+newmtl display
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #screen
+
+newmtl metal_b85417
+Ka 0 0 0
+Kd 0.72157 0.32941 0.09020
+map_Kd #skin
+
+newmtl metal_ffb324
+Ka 0 0 0
+Kd 1.00000 0.70196 0.14118
+map_Kd #skin
+
+newmtl metal_ffdb69
+Ka 0 0 0
+Kd 1.00000 0.85882 0.41176
+map_Kd #skin
+
+newmtl metal_5cfff4
+Ka 1 1 1
+Kd 0.36078 1.00000 0.95686
+map_Kd #skin
+
+newmtl metal_e14532
+Ka 0 0 0
+Kd 0.88235 0.27059 0.19608
+map_Kd #skin
+
+newmtl metal_ff8020
+Ka 1 1 1
+Kd 1.00000 0.50196 0.12549
+map_Kd #skin
+

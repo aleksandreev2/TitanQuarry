@@ -1,0 +1,49 @@
+TitanQuarry Non-Commercial License 1.0
+Copyright (c) 2026 aleksandreev2 and the respective contributors.
+All rights reserved except for the permissions granted below.
+
+1. Scope
+This license applies to the original TitanQuarry source code, compiled mod,
+artwork, models, audio, documentation and other original project materials
+(the "Mod"). It does not cover third-party works, names or trademarks.
+See THIRD_PARTY_NOTICES.md for separate terms.
+
+2. What you can do
+You have a worldwide, royalty-free, non-exclusive permission to do the
+following for non-commercial purposes while you follow this license.
+
+  * Download and play the Mod in single-player or on a free server.
+  * Study, compile and modify the Mod for your own private use.
+  * Include an unchanged official JAR in a free, non-commercial modpack
+    if you credit TitanQuarry by aleksandreev2, link to the project and
+    keep this license and all notices with the JAR.
+  * Share gameplay screenshots, videos, reviews and guides showing the
+    Mod. Credit TitanQuarry and link to the project where practical.
+  * Submit proposed changes to the project through GitHub.
+
+Project link: https://github.com/aleksandreev2/TitanQuarry
+
+3. Restrictions
+You may not sell, rent, sublicense for a fee or otherwise commercially
+exploit the Mod, a modified build or any of its parts. This includes paid
+downloads, paid modpacks, paywalled builds, paid server access to the Mod,
+selling its in-game features and charging for early access. You may not
+circumvent this rule by making a payment a required "donation" or by
+bundling the Mod with another paid product or service.
+
+Except as permitted above, do not redistribute builds or source, publish
+modified builds, extract assets for other projects, remove notices or
+claim authorship of someone else's work. Direct users to the official
+releases instead of rehosting the JAR.
+
+4. Other rights
+Nothing here limits rights granted by applicable law, applicable third-party
+licenses or GitHub's Terms of Service, including viewing and forking a public
+repository on GitHub. For uses outside this license, obtain prior written
+permission from the relevant rights holders. No permission extends to
+selling the Mod in violation of Minecraft's own terms.
+
+5. Termination and warranty
+These permissions end if you violate this license. The Mod is provided
+"as is", without warranty. To the extent permitted by law, the authors
+and contributors are not liable for losses arising from its use.

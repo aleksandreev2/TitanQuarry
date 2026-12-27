@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DAD",
+    " B ",
+    " I "
+  ],
+  "key": {
+    "D": { "item": "minecraft:diamond_block" },
+    "A": { "item": "minecraft:anvil" },
+    "B": { "item": "minecraft:blaze_rod" },
+    "I": { "item": "minecraft:iron_block" }
+  },
+  "result": { "item": "titan:hammer" }
+}

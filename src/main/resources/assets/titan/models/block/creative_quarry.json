@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "titan:block/creative_quarry_side",
+    "north": "titan:block/creative_quarry_side",
+    "south": "titan:block/creative_quarry_front",
+    "west": "titan:block/creative_quarry_side",
+    "east": "titan:block/creative_quarry_side",
+    "up": "titan:block/creative_quarry_cap",
+    "down": "titan:block/creative_quarry_cap"
+  }
+}

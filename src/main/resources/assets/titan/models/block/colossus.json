@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "titan:block/colossus_side",
+    "north": "titan:block/colossus_side",
+    "south": "titan:block/colossus_front",
+    "west": "titan:block/colossus_side",
+    "east": "titan:block/colossus_side",
+    "up": "titan:block/colossus_cap",
+    "down": "titan:block/colossus_cap"
+  }
+}

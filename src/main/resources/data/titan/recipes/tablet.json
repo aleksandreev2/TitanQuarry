@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["CQC", "IGI", "RER"],
+  "key": {
+    "C": { "item": "minecraft:copper_ingot" },
+    "Q": { "item": "minecraft:comparator" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "G": { "item": "minecraft:glass_pane" },
+    "R": { "item": "minecraft:redstone" },
+    "E": { "item": "minecraft:ender_pearl" }
+  },
+  "result": { "item": "titan:tablet" }
+}

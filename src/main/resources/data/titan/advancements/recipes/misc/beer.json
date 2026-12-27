@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "wheat": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": ["minecraft:wheat"] } ] } },
+    "unlock": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipe": "titan:beer" } }
+  },
+  "requirements": [["wheat","unlock"]],
+  "rewards": { "recipes": ["titan:beer"] }
+}

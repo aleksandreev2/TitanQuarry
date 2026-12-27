@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "titan:block/colossus", "y": 0 },
+    "facing=east":  { "model": "titan:block/colossus", "y": 90 },
+    "facing=south": { "model": "titan:block/colossus", "y": 180 },
+    "facing=west":  { "model": "titan:block/colossus", "y": 270 }
+  }
+}
