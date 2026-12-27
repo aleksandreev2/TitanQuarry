@@ -1,12 +1,14 @@
 const $ = id => document.getElementById(id)
-// Fill in each HTTPS project URL once the listing is public.
+// Enable each page once moderators approve it and the signed-out link works.
+// https://modrinth.com/mod/titanquarry
+// https://www.curseforge.com/minecraft/mc-mods/titanquarry
 const platformUrls = {
   Modrinth: '',
   CurseForge: ''
 }
 const languages = {
   en: {
-    pending:'not listed yet', language:'Language',
+    pending:'under review', language:'Language',
     recording:'Open deployment video (MP4)', backup:'Backup on GitHub',
     banner:'The mechanic raises a mug beside a working quarry',
     recipes:'Recipes', guide:'Field guide', download:'Download mod', how:'How to install',
@@ -19,7 +21,7 @@ const languages = {
     license:'Non-commercial license', disclaimer:'Unofficial Minecraft mod. Neither approved by nor affiliated with Mojang or Microsoft.', issues:'Report an issue'
   },
   ru: {
-    pending:'пока не опубликовано', language:'Язык',
+    pending:'на проверке', language:'Язык',
     recording:'Открыть видео развёртывания (MP4)', backup:'Копия на GitHub',
     banner:'Механик поднимает кружку рядом с работающим карьером',
     recipes:'Рецепты', guide:'Справочник', download:'Скачать мод', how:'Как установить',
@@ -32,7 +34,7 @@ const languages = {
     license:'Некоммерческая лицензия', disclaimer:'Неофициальный мод для Minecraft. Проект не связан с Mojang или Microsoft и не одобрен ими.', issues:'Сообщить об ошибке'
   },
   es: {
-    pending:'aún sin publicar', language:'Idioma',
+    pending:'en revisión', language:'Idioma',
     recording:'Ver el despliegue (MP4)', backup:'Copia en GitHub',
     banner:'El mecánico levanta una jarra junto a una cantera en funcionamiento',
     recipes:'Recetas', guide:'Manual', download:'Descargar el mod', how:'Instalación',
@@ -45,7 +47,7 @@ const languages = {
     license:'Licencia de uso no comercial', disclaimer:'Mod no oficial de Minecraft, sin afiliación ni aprobación de Mojang o Microsoft.', issues:'Informar de un error'
   },
   hy: {
-    pending:'դեռ չի հրապարակվել', language:'Լեզու',
+    pending:'ստուգման փուլում', language:'Լեզու',
     recording:'Դիտել բացման տեսանյութը (MP4)', backup:'Պատճենը GitHub-ում',
     banner:'Մեխանիկը բարձրացնում է գավաթը աշխատող քարհանքի կողքին',
     recipes:'Բաղադրատոմսեր', guide:'Ուղեցույց', download:'Ներբեռնել մոդը', how:'Ինչպես տեղադրել',
@@ -81,9 +83,14 @@ if (!reduced.matches) {
 }
 reduced.addEventListener('change',e => { if (e.matches) video.pause() })
 function describeMedia(){
-  const text = $('shots').querySelector('[aria-pressed="true"]').textContent
-  video.setAttribute('aria-label',text)
-  still.alt = text
+  const active = $('shots').querySelector('[aria-pressed="true"]')
+  video.setAttribute('aria-label',active.textContent)
+  still.alt = active.textContent
+  if(!still.hidden){
+    const file = active.dataset.label==='mechanic' && lang!=='en'
+      ? 'mechanic-'+lang+'.png' : active.dataset.media
+    still.src = 'media/'+file
+  }
 }
 for(const b of $('shots').children) b.onclick = () => {
   for(const node of $('shots').children) node.setAttribute('aria-pressed',node===b)
@@ -91,8 +98,7 @@ for(const b of $('shots').children) b.onclick = () => {
   video.pause()
   video.hidden = !file.endsWith('.mp4')
   still.hidden = !video.hidden
-  if(video.hidden) still.src = 'media/'+file
-  else {
+  if(!video.hidden){
     video.src = 'media/'+file
     video.removeAttribute('poster')
     play()
@@ -182,6 +188,8 @@ function translate(){
   document.documentElement.lang=lang
   $('lang').value=lang
   $('lang').setAttribute('aria-label',languages[lang].language)
+  const nativeNames = {en:'English',ru:'Русский',es:'Español',hy:'Հայերեն'}
+  for(const option of $('lang').options) option.label = lang==='en' ? option.textContent : nativeNames[option.value]
   $('banner').alt=languages[lang].banner
   showPlatforms()
   for(const node of document.querySelectorAll('[data-label]')) node.textContent=languages[lang][node.dataset.label]

@@ -14,7 +14,7 @@ The mod follows Minecraft's language setting. English, Russian, Spanish and Arme
 
 1. Craft a [Mini Titan](RECIPES.md#mini-titan). Bring two pieces of coal and a chest. One piece of coal cuts 20 blocks, so two cover the first 5 × 5 layer.
 2. Face the planned shaft. Place the core on top of a block at the middle of the near edge. The drill will dig down beyond the core, leaving the block under the controls intact.
-3. Right-click the core with an empty hand. Select **Outline** or press **Esc** to see the [first layer](../demo/0.8.0/shaft.png) for 45 seconds. Turquoise marks the boundary and gold marks the first block. The outline covers the cut only. Leave room outside it for the winches.
+3. Right-click the core with an empty hand. Select **Outline** or press **Esc** to see the first layer for 45 seconds. Turquoise marks the boundary and gold marks the first block. The outline covers the cut only. Leave room outside it for the winches.
 4. Place the chest against the core for automatic output. Open the panel again, put coal in the gold slot and press **Start**.
 5. Stand clear of the traveling beam and the open shaft. Shift-click the output to collect as much as you can carry.
 
@@ -24,9 +24,9 @@ On your first visit, the mechanic offers **First Shift**. Skip it with **Esc** o
 
 | To dig | Place the core | What the drill does |
 | --- | --- | --- |
-| Down | On the ground, facing the site | Cuts a square shaft in front of you |
-| [Into a wall](../demo/0.8.0/tunnel.png) | On a side face at the bottom center of the opening | Starts one block above the core and travels into the wall for up to 128 blocks |
-| [Up](../demo/0.8.0/ceiling.png) | On the underside of a block | Drills toward the upper build limit |
+| [Down](media/quarry.png) | On the ground, facing the site | Cuts a square shaft in front of you |
+| [Into a wall](media/tunnel.png) | On a side face at the bottom center of the opening | Starts one block above the core and travels into the wall for up to 128 blocks |
+| Up | On the underside of a block | Drills toward the upper build limit |
 
 A **9 × 9** cut needs **13 × 13** blocks of space for the frame. Allow up to four blocks of clearance out from the mounting surface. The winches spread sideways, then a [toothed roller](../demo/0.15.0-rc.3/deploy-sweep.png) clears the path toward the far edge. Cleared material goes into storage. An empty site takes about eight seconds to deploy.
 
@@ -83,7 +83,7 @@ Each lava source adds one bucket of fuel while the tank has room. An exposed sou
 
 1. Hold a [Titan Tablet](RECIPES.md#titan-tablet) and right-click each core to link up to **16 quarries**.
 2. Right-click in the air and select a quarry. You can start, pause, retract or deploy it. Fuel, storage, durability and progress update once a second.
-3. Keep the tablet in your inventory to receive [breakdown alerts](../demo/0.13.0/alert.png) with the name, dimension and coordinates.
+3. Keep the tablet in your inventory to receive breakdown alerts with the name, dimension and coordinates.
 
 Links and names travel with the tablet. Anyone holding it can control those quarries. **Unlink** removes an entry and leaves the machine in its current state. Remote control works across dimensions while the core is loaded. Visit the core to refuel, collect items, install modules or repair it.
 
@@ -93,11 +93,11 @@ With durability enabled, the standard quarry loses one point per block mined. At
 
 **Repair it yourself.** Right-click the core with a [Mechanic's Hammer](RECIPES.md#mechanics-hammer) in your main hand. Each hit restores up to 25% of maximum durability. One hammer lasts 64 repairs in Survival. Press **Start** to resume.
 
-**Train a mechanic.** Hold the hammer in your main hand and right-click an adult villager who is awake and free to talk. In Survival the villager keeps the hammer. They retain their profession and trades. Right-click with an empty hand to ask about the nearest loaded quarry within 24 blocks.
+**Train a mechanic.** Hold the hammer in your main hand and right-click an adult villager who is awake and free to talk. In Survival the villager keeps the hammer. They retain their profession and trades. Right-click with an empty hand to [talk to the mechanic](media/mechanic.png) and ask about the nearest loaded quarry within 24 blocks.
 
 1. Put emeralds in the green **Repair** slot below the fuel slot. Emeralds in output storage stay there.
 2. Give the mechanic a two-block-high path and solid footing beside the core at the same level. Keep them within 24 blocks.
-3. When a deployed quarry breaks down, a free mechanic walks over. [Four hammer strikes](../demo/0.6.0/impact.png) restore **25% durability for one emerald**. Payment happens on the last strike. A previously running quarry resumes automatically.
+3. When a deployed quarry breaks down, a free mechanic walks over. Four hammer strikes restore **25% durability for one emerald**. Payment happens on the last strike. A previously running quarry resumes automatically.
 
 Remove all payment or retract the frame to cancel a repair.
 
@@ -133,7 +133,7 @@ The single-player owner and server operators with permission level 2 or higher c
 
 | Panel or tablet message | What to do |
 | --- | --- |
-| Frame blocked | Check the [displayed coordinates](../demo/0.15.0-rc.3/slope-hold.png). Move containers or mine ores in the frame's path. It will recheck the area and continue. |
+| Frame blocked | Check the coordinates shown on the control panel. Move containers or mine ores in the frame's path. It will recheck the area and continue. |
 | Drill blocked | Clear the obstruction. The drill waits without using fuel or durability, then resumes unless you paused or retracted it. |
 | Finding rock | The head is crossing a gap. It skips air and, without a pump, liquids. If you move a target, the head adjusts its path. A new material gets a fresh cut. |
 | Storage full | Empty the output or add a chest against the core. Even the Creative Titan needs storage. |

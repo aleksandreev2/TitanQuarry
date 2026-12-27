@@ -11,7 +11,7 @@
 [Ներբեռնել մոդը (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.4/TitanQuarry-1.20.1-0.15.0-rc.4.jar) · [Բոլոր բաղադրատոմսերը հայերեն](https://aleksandreev2.github.io/TitanQuarry/?lang=hy#recipes)
 
 <!-- Distribution links: replace each pending label with the project page once published. -->
-<sub>Modrinth · CurseForge — դեռ հասանելի չէ</sub>
+<sub>Modrinth · CurseForge — ստուգման փուլում</sub>
 
 ![Գլանը մաքրում է ճանապարհը, հետո հորատիչն անցնում է գործի](media/deploy.gif)
 

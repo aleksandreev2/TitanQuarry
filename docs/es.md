@@ -11,7 +11,7 @@ Coloca un solo bloque y observa cómo se despliegan los raíles de la cantera. E
 [Descargar el mod (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.4/TitanQuarry-1.20.1-0.15.0-rc.4.jar) · [Ver todas las recetas en español](https://aleksandreev2.github.io/TitanQuarry/?lang=es#recipes)
 
 <!-- Distribution links: replace each pending label with the project page once published. -->
-<sub>Modrinth · CurseForge — aún no disponible</sub>
+<sub>Modrinth · CurseForge — en revisión</sub>
 
 ![El rodillo despeja el paso y el taladro empieza a excavar](media/deploy.gif)
 

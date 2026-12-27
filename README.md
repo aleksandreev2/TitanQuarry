@@ -4,7 +4,7 @@
 
 [![The mechanic raises his tankard beside the TitanQuarry drill at sunset](docs/media/mechanic-banner.png)](docs/media/mechanic-banner.svg)
 
-**English** · [Русский](docs/ru.md) · [Español](docs/es.md) · [Հայերեն](docs/hy.md)
+**English** · [Russian](docs/ru.md) · [Spanish](docs/es.md) · [Armenian](docs/hy.md)
 
 **Minecraft Java 1.20.1** &nbsp; / &nbsp; **Forge 47.4.32** &nbsp; / &nbsp; **0.15.0-rc.4**
 
@@ -13,7 +13,7 @@ Place one block. Watch the winches spread the rails, the roller clear the ground
 [**Download the mod**](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.4/TitanQuarry-1.20.1-0.15.0-rc.4.jar) &nbsp; · &nbsp; [Watch the demo](https://aleksandreev2.github.io/TitanQuarry/) &nbsp; · &nbsp; [All 17 recipes](docs/RECIPES.md) &nbsp; · &nbsp; [Player guide](docs/GUIDE.md)
 
 <!-- Distribution links: replace each pending label with the project page once published. -->
-<sub>Modrinth · CurseForge — not listed yet</sub>
+<sub>Modrinth · CurseForge — under review</sub>
 
 [![TitanQuarry deploying on a stone terrace in Minecraft, clearing rock as the roller advances, then lowering the drill](docs/media/deploy.gif)](https://aleksandreev2.github.io/TitanQuarry/)
 
