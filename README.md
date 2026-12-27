@@ -1,24 +1,29 @@
 <div align="center">
 
-# TitanQuarry
+# <img src="docs/media/titan-logo.svg" width="54" height="54" align="absmiddle" alt=""> TitanQuarry
+
+[![The mechanic raises his tankard beside the TitanQuarry drill at sunset](docs/media/mechanic-banner.png)](docs/media/mechanic-banner.svg)
 
 **English** · [Русский](docs/ru.md) · [Español](docs/es.md) · [Հայերեն](docs/hy.md)
 
-**Minecraft Java 1.20.1** &nbsp; / &nbsp; **Forge 47.4.32** &nbsp; / &nbsp; **0.15.0-rc.3**
+**Minecraft Java 1.20.1** &nbsp; / &nbsp; **Forge 47.4.32** &nbsp; / &nbsp; **0.15.0-rc.4**
 
 Place one block. Watch the winches spread the rails, the roller clear the ground and the drill take its first cut.
 
-[**Download the mod**](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.3/TitanQuarry-1.20.1-0.15.0-rc.3.jar) &nbsp; · &nbsp; [Watch the demo](https://aleksandreev2.github.io/TitanQuarry/) &nbsp; · &nbsp; [All 17 recipes](docs/RECIPES.md) &nbsp; · &nbsp; [Player guide](docs/GUIDE.md)
+[**Download the mod**](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.4/TitanQuarry-1.20.1-0.15.0-rc.4.jar) &nbsp; · &nbsp; [Watch the demo](https://aleksandreev2.github.io/TitanQuarry/) &nbsp; · &nbsp; [All 17 recipes](docs/RECIPES.md) &nbsp; · &nbsp; [Player guide](docs/GUIDE.md)
+
+<!-- Distribution links: replace each pending label with the project page once published. -->
+<sub>Modrinth · CurseForge — not listed yet</sub>
 
 [![TitanQuarry deploying on a stone terrace in Minecraft, clearing rock as the roller advances, then lowering the drill](docs/media/deploy.gif)](https://aleksandreev2.github.io/TitanQuarry/)
 
-[Play the 12-second capture](https://aleksandreev2.github.io/TitanQuarry/#footage) · [Still frame](demo/0.15.0-rc.3/deploy-open.png) · [Release notes](https://github.com/aleksandreev2/TitanQuarry/releases/tag/v0.15.0-rc.3)
+[Play the 12-second capture](https://aleksandreev2.github.io/TitanQuarry/media/deployment.mp4) · [Download MP4 from GitHub](https://raw.githubusercontent.com/aleksandreev2/TitanQuarry/main/docs/media/deployment.mp4) · [Still frame](demo/0.15.0-rc.3/deploy-open.png) · [Release notes](https://github.com/aleksandreev2/TitanQuarry/releases/tag/v0.15.0-rc.4)
 
 </div>
 
 ## Your first quarry
 
-Install [Forge for 1.20.1](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html) and put the [TitanQuarry JAR](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.3/TitanQuarry-1.20.1-0.15.0-rc.3.jar) in your profile’s `mods` folder. Remove older copies. Use the same build on the server and every client. This is a **release candidate**. Back up your world first.
+Install [Forge for 1.20.1](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html) and put the [TitanQuarry JAR](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.4/TitanQuarry-1.20.1-0.15.0-rc.4.jar) in your profile’s `mods` folder. Remove older copies. Use the same build on the server and every client. This is a **release candidate**. Back up your world first.
 
 | Mini Titan &nbsp; · &nbsp; 5 × 5 | What to bring |
 | --- | --- |

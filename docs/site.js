@@ -1,6 +1,14 @@
 const $ = id => document.getElementById(id)
+// Fill in each HTTPS project URL once the listing is public.
+const platformUrls = {
+  Modrinth: '',
+  CurseForge: ''
+}
 const languages = {
   en: {
+    pending:'not listed yet', language:'Language',
+    recording:'Open deployment video (MP4)', backup:'Backup on GitHub',
+    banner:'The mechanic raises a mug beside a working quarry',
     recipes:'Recipes', guide:'Field guide', download:'Download mod', how:'How to install',
     lead:'Place one core and watch a quarry unfold. Dig down, tunnel into a cliff or drill straight up.',
     deploy:'Deployment', industry:'Machinery', tunnel:'Tunnel', drill:'Drill', mechanic:'Mechanic',
@@ -11,6 +19,9 @@ const languages = {
     license:'Non-commercial license', disclaimer:'Unofficial Minecraft mod. Neither approved by nor affiliated with Mojang or Microsoft.', issues:'Report an issue'
   },
   ru: {
+    pending:'пока не опубликовано', language:'Язык',
+    recording:'Открыть видео развёртывания (MP4)', backup:'Копия на GitHub',
+    banner:'Механик поднимает кружку рядом с работающим карьером',
     recipes:'Рецепты', guide:'Справочник', download:'Скачать мод', how:'Как установить',
     lead:'Поставь ядро и смотри, как разворачивается карьер. Копай шахту, прокладывай тоннель или бури вверх.',
     deploy:'Развёртывание', industry:'Механизмы', tunnel:'Тоннель', drill:'Бур', mechanic:'Механик',
@@ -21,6 +32,9 @@ const languages = {
     license:'Некоммерческая лицензия', disclaimer:'Неофициальный мод для Minecraft. Проект не связан с Mojang или Microsoft и не одобрен ими.', issues:'Сообщить об ошибке'
   },
   es: {
+    pending:'aún sin publicar', language:'Idioma',
+    recording:'Ver el despliegue (MP4)', backup:'Copia en GitHub',
+    banner:'El mecánico levanta una jarra junto a una cantera en funcionamiento',
     recipes:'Recetas', guide:'Manual', download:'Descargar el mod', how:'Instalación',
     lead:'Coloca un núcleo y observa cómo se despliega la cantera. Excava un pozo, abre un túnel o perfora hacia arriba.',
     deploy:'Despliegue', industry:'Maquinaria', tunnel:'Túnel', drill:'Taladro', mechanic:'Mecánico',
@@ -31,6 +45,9 @@ const languages = {
     license:'Licencia de uso no comercial', disclaimer:'Mod no oficial de Minecraft, sin afiliación ni aprobación de Mojang o Microsoft.', issues:'Informar de un error'
   },
   hy: {
+    pending:'դեռ չի հրապարակվել', language:'Լեզու',
+    recording:'Դիտել բացման տեսանյութը (MP4)', backup:'Պատճենը GitHub-ում',
+    banner:'Մեխանիկը բարձրացնում է գավաթը աշխատող քարհանքի կողքին',
     recipes:'Բաղադրատոմսեր', guide:'Ուղեցույց', download:'Ներբեռնել մոդը', how:'Ինչպես տեղադրել',
     lead:'Տեղադրիր միջուկը և տես, թե ինչպես է բացվում քարհանքը։ Փորիր հորան, թունել բացիր ժայռի մեջ կամ հորատիր դեպի վեր։',
     deploy:'Բացում', industry:'Մեխանիզմներ', tunnel:'Թունել', drill:'Հորատիչ', mechanic:'Մեխանիկ',
@@ -141,9 +158,32 @@ for(const b of document.querySelectorAll('[data-group]')) b.onclick=()=>{
   groupItems()
   updateRoute()
 }
+function showPlatforms(){
+  const platforms = $('platforms'), pending = []
+  platforms.replaceChildren()
+  for(const [name,url] of Object.entries(platformUrls)){
+    const domain = name==='Modrinth' ? 'modrinth.com' : 'curseforge.com'
+    const target = document.createElement('a')
+    target.href = url
+    if(!url || target.protocol!=='https:' || ![domain,'www.'+domain].includes(target.hostname) || target.pathname==='/'){
+      pending.push(name)
+      continue
+    }
+    target.textContent = name
+    platforms.append(target)
+  }
+  if(pending.length){
+    const note = document.createElement('span')
+    note.textContent = pending.join(' · ')+' — '+languages[lang].pending
+    platforms.append(note)
+  }
+}
 function translate(){
   document.documentElement.lang=lang
   $('lang').value=lang
+  $('lang').setAttribute('aria-label',languages[lang].language)
+  $('banner').alt=languages[lang].banner
+  showPlatforms()
   for(const node of document.querySelectorAll('[data-label]')) node.textContent=languages[lang][node.dataset.label]
   $('guide').href='https://github.com/aleksandreev2/TitanQuarry/blob/main/docs/'+(lang==='en'?'GUIDE':lang)+'.md'
   describeMedia()

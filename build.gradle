@@ -4,7 +4,7 @@ plugins {
     id 'net.minecraftforge.renamer' version '1.1.8'
 }
 
-version = '1.20.1-0.15.0-rc.3'
+version = '1.20.1-0.15.0-rc.4'
 apply from: 'src/localization/regions.gradle'
 group = 'dev.titan'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)

@@ -1,12 +1,17 @@
-# TitanQuarry
+# <img src="media/titan-logo.svg" width="54" height="54" align="absmiddle" alt=""> TitanQuarry
+
+[![Մեխանիկը բարձրացնում է գավաթը գործող քարհանքի կողքին](media/mechanic-banner.png)](media/mechanic-banner.svg)
 
 [English](../README.md) · [Русский](ru.md) · [Español](es.md) · [Հայերեն](hy.md)
 
-**Minecraft Java 1.20.1 · Forge 47.4.32 · 0.15.0-rc.3**
+**Minecraft Java 1.20.1 · Forge 47.4.32 · 0.15.0-rc.4**
 
 Տեղադրիր ընդամենը մեկ բլոկ ու հետևիր, թե ինչպես են բացվում քարհանքի ռելսերը։ Ատամնավոր գլանն առաջ շարժվելիս մաքրում է ճանապարհը։ Հետո հորատիչը կարող է ուղղահայաց հոր փորել կամ ժայռի մեջ թունել բացել։
 
-[Ներբեռնել մոդը (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.3/TitanQuarry-1.20.1-0.15.0-rc.3.jar) · [Բոլոր բաղադրատոմսերը հայերեն](https://aleksandreev2.github.io/TitanQuarry/?lang=hy#recipes)
+[Ներբեռնել մոդը (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.4/TitanQuarry-1.20.1-0.15.0-rc.4.jar) · [Բոլոր բաղադրատոմսերը հայերեն](https://aleksandreev2.github.io/TitanQuarry/?lang=hy#recipes)
+
+<!-- Distribution links: replace each pending label with the project page once published. -->
+<sub>Modrinth · CurseForge — դեռ հասանելի չէ</sub>
 
 ![Գլանը մաքրում է ճանապարհը, հետո հորատիչն անցնում է գործի](media/deploy.gif)
 

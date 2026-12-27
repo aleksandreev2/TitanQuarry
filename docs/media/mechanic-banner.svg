@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1680" height="540" viewBox="0 0 1680 540" role="img" aria-labelledby="title">
+<title id="title">The end of the shift — a toast from the TitanQuarry mechanic</title>
+<defs>
+  <linearGradient id="dusk" x2=".07" y2=".59">
+    <stop stop-color="#263265"/><stop offset=".3" stop-color="#6f5797"/><stop offset=".56" stop-color="#e98786"/><stop offset=".74" stop-color="#ffbd6f"/><stop offset="1" stop-color="#ffe499"/>
+  </linearGradient>
+  <radialGradient id="afterglow"><stop stop-color="#fff8ae"/><stop offset=".32" stop-color="#ffca63" stop-opacity=".8"/><stop offset="1" stop-color="#ff7242" stop-opacity="0"/></radialGradient>
+  <radialGradient id="light"><stop stop-color="#fff79a"/><stop offset=".16" stop-color="#ffb82f" stop-opacity=".86"/><stop offset="1" stop-color="#ff6019" stop-opacity="0"/></radialGradient>
+  <linearGradient id="rock" x2=".2" y2="1">
+    <stop stop-color="#79546f"/><stop offset=".6" stop-color="#4a3c59"/><stop offset="1" stop-color="#162137"/>
+  </linearGradient>
+  <linearGradient id="steel" x2="0" y2="1">
+    <stop stop-color="#aeb9c0"/><stop offset=".22" stop-color="#657390"/><stop offset=".64" stop-color="#353855"/><stop offset="1" stop-color="#181b33"/>
+  </linearGradient>
+  <linearGradient id="knife" x2="1" y2="0">
+    <stop stop-color="#75434c"/><stop offset=".13" stop-color="#ffae65"/><stop offset=".24" stop-color="#fff5cb"/><stop offset=".32" stop-color="#b8c7ce"/><stop offset=".56" stop-color="#7984a4"/><stop offset=".83" stop-color="#3c425e"/><stop offset="1" stop-color="#191b31"/>
+  </linearGradient>
+  <linearGradient id="yellow" x2=".22" y2="1">
+    <stop stop-color="#fff586"/><stop offset=".31" stop-color="#ffbd24"/><stop offset=".76" stop-color="#ed7611"/><stop offset="1" stop-color="#9e3f14"/>
+  </linearGradient>
+  <pattern id="ore" width="68" height="56" patternUnits="userSpaceOnUse">
+    <path fill="#ffdc99" opacity=".105" d="M0 12h25v15H0Zm28 8h16v12H28Zm19-19h21v9H47ZM13 40h11v7H13Z"/>
+    <path fill="#090f28" opacity=".17" d="M28 0h12v10H28ZM9 29h8v9H9Zm16 2h32v21H25Zm33-13h10v15H58Z"/>
+  </pattern>
+  <pattern id="flecks" width="57" height="44" patternUnits="userSpaceOnUse">
+    <path fill="#fff1ba" opacity=".16" d="M0 0h9v6H0Zm10 6h15v11H10Zm14 20h7v5h-7Zm14 6h17v12H38ZM43 1h4v4h-4Z"/>
+    <path fill="#310f30" opacity=".16" d="M0 25h10v11H0ZM33 10h13v9H33Zm-16 9h4v5h-4Z"/>
+  </pattern>
+  <path id="fir" d="M-4 0v-12h-32v-11h9v-12h8v-8h-11v-12h10v-12h8v-6h-9v-9h10v-15h6v-12h10v12h6v15h10v9h-9v6h8v12h10v12H19v8h8v12h9v11H4V0Z"/>
+  <g id="woods">
+    <use xlink:href="#fir" transform="translate(5) scale(.74)"/><use xlink:href="#fir" transform="translate(46) scale(1.15)"/>
+    <use xlink:href="#fir" transform="translate(89) scale(.62)"/><use xlink:href="#fir" transform="translate(124) scale(.89)"/>
+    <use xlink:href="#fir" transform="translate(156) scale(.6)"/><use xlink:href="#fir" transform="translate(202) scale(1.32)"/>
+    <use xlink:href="#fir" transform="translate(251) scale(.74)"/>
+  </g>
+  <g id="bolt">
+    <path fill="#141625" d="M-7-3l4-4h7l4 4v7l-4 4h-8l-3-4Z"/>
+    <path fill="#778099" d="M-5-3l3-3h5l3 3v5l-3 3h-6l-2-3Z"/>
+    <path fill="#f9c889" d="M-5-3l3-3h5l3 3H0l-5 4Z"/>
+    <path stroke="#303347" stroke-width="2.4" d="M-3 3l6-6"/>
+  </g>
+  <pattern id="stripe" width="31" height="20" patternUnits="userSpaceOnUse">
+    <path fill="#181828" d="M0 0h31v20H0Z"/>
+    <path fill="#ffae15" d="M0 20 16 0h15L15 20Z"/>
+  </pattern>
+  <g id="lamp">
+    <circle r="68" fill="url(#light)"/>
+    <path fill="#412037" stroke="#151427" stroke-width="4" d="M-15 16v-32h30v32l6 3v5h-42v-5Z"/>
+    <path fill="#fa850d" d="M-12-14h24v28h-24Z"/>
+    <path fill="#fff891" d="M-9-14H6v25H-9Z"/><path fill="#fffdeb" d="M-8-12h10V5H-8Z"/>
+    <path fill="#ffba36" d="M-15-19h30v4h-30Zm-1 35h32v3h-32Z"/>
+  </g>
+</defs>
+<!-- Layered dusk over a stepped valley. -->
+<rect width="1680" height="540" fill="url(#dusk)"/>
+<ellipse cx="993" cy="128" rx="425" ry="235" fill="url(#afterglow)"/>
+<g fill="#ffd591">
+ <path opacity=".64" d="M470 85h145V69h77V56h142v8h77v12H734v10H593v7H470ZM1020 38h122V26h65V10h122v11h114v13h-174v11h-249Z"/>
+ <path opacity=".46" d="M360 27h172V15h119V6h102v15H613v13H360Zm773 49h122V63h134v11h69v11h-325Z"/>
+ <path d="M775 125h87v-12h97v10h-45v8H775Zm236-31h68V83h46v11h40v5h-154Z"/>
+</g>
+<path fill="#fffac5" d="M941 76h94v94h-94Z"/>
+<path fill="#fff" opacity=".7" d="M844 24h6v6h-6Zm-90 15h4v4h-4Zm316-21h4v4h-4Zm347 30h4v4h-4ZM551 44h3v3h-3Z"/>
+<path fill="#c36f76" d="M182 233V109h223v10h83v32h66v26h166v-54h44v-13h46v26h48v23h71v18h105v-21h35v-15h54v-19h72v-19h44v29h66v-26h123v-17h220v166Z"/>
+<g fill="#8c566d"><use xlink:href="#woods" transform="translate(698 198) scale(.74 .48)"/><use xlink:href="#woods" transform="translate(1077 181) scale(.65 .46)"/><use xlink:href="#woods" transform="translate(1258 165) scale(1 .4)"/></g>
+<path fill="#774b68" d="M0 121H552v-17h62v29h59v32h61v29h79v-13h39v18h72v19h213v-27h119v-43h114v-21h59V89h83V74h168v400H0Z"/>
+<g fill="#3d3654"><use xlink:href="#woods" transform="translate(471 159) scale(.9 .84)"/><use xlink:href="#woods" transform="translate(1450 129) scale(.94)"/><use xlink:href="#woods" transform="translate(0 150) scale(1.2)"/></g>
+<path fill="url(#rock)" d="M0 89h110v32h102v95h359v-45h103v48h110v36h66v38h92v32l310-30v-50h62v-22h92v-46h72v-28h102v-34h100v425H0Z"/>
+<path fill="#f4a173" d="M567 171h107l-15 6h-92Zm107 48h110l-16 6h-94Zm110 36h66l-19 7h-47Zm66 38h92v5h-92Zm463-70h93l39 10h-93Zm93-46h72l35 9h-72Zm72-28h102l40 10h-102Zm102-34h100v11h-64Z"/>
+<path fill="#302d49" d="M1478 149v28l35 9v51l-68-4v62l235 28V126h-64v33h-98ZM560 179v134h172v-58l36-30h-109v-48Z"/>
+<path fill="url(#ore)" d="M560 178h99v46h106v36h66v41h111v91l503-55V233l69-2v-43h106v-61h60v413H560Z"/>
+<path fill="#292942" d="M697 344 1464 271 1680 351v189H716Z"/>
+<path fill="#67516b" d="M694 347 1460 271l220 99v36L1441 298l-684 82Z"/>
+<path fill="#172038" d="M820 366 1440 300l209 126-669 96Z"/>
+<path fill="#34334b" d="M886 374 1433 314l46 27-560 57Z"/>
+<path fill="#50405a" d="m928 407 557-58 22 15-565 66Z"/>
+<path fill="#25243b" d="M0 540V301l814 31 214 186 652-96v118Z"/>
+<path fill="url(#ore)" d="M690 309l340 216 650-97v112H690Z"/>
+<!-- Cables and work lights along the rim. -->
+<path fill="none" stroke="#241e35" stroke-width="8" d="M-15 26Q293 207 588-44M-11-36Q388 209 785-58M1254-27Q1522 119 1710 12"/>
+<path fill="none" stroke="#111728" stroke-width="5" d="M54 59v68m1512-87v52"/>
+<use xlink:href="#lamp" transform="translate(54 141) scale(1.14)"/><use xlink:href="#lamp" transform="translate(1597 103) scale(.78)"/>
+<!-- The four motor housings support articulated rails. -->
+<defs>
+  <g id="foot">
+    <path fill="#16182c" stroke="#161427" stroke-width="6" d="M-44-18l13-12h55l24 14v27L31 23h-59l-16-10Z"/>
+    <path fill="#57617c" d="M-43-17l14-11h52l23 12-16 11h-58Z"/>
+    <path fill="#393b56" d="M-43-17l15 12v26L-43 12Z"/>
+    <path fill="url(#yellow)" d="M-30-27h16l3 44h-16ZM17-27h9l10 9v30L25 19h-8Z"/>
+    <path fill="url(#steel)" d="M-10-23h26v34h-26Z"/>
+    <path stroke="#151b30" stroke-width="2" d="M-6-22V9m6-31V9m6-31V9m6-31V9"/>
+    <path stroke="#fbd996" stroke-width="3" d="M-29-27h52"/>
+    <use xlink:href="#bolt" transform="translate(25 3) scale(.7)"/>
+    <use xlink:href="#bolt" transform="translate(-21 3) scale(.7)"/>
+    <path fill="#252641" d="M-17-35h34v11h-34Z"/>
+    <use xlink:href="#lamp" transform="translate(0 -45) scale(.61)"/>
+  </g>
+  <g id="mast">
+    <path d="M-20-49h45v175h-45Z" stroke="#101428" stroke-width="6" fill="url(#knife)"/>
+    <path d="M-11-48h25v174h-25Z" fill="#101627"/>
+    <path d="M-8-41H9V122H-8Z" fill="#536079"/>
+    <path d="M-9-38H9M-9-26H9M-9-14H9M-9-2H9M-9 10H9M-9 22H9M-9 34H9M-9 46H9M-9 58H9M-9 70H9M-9 82H9M-9 94H9M-9 106H9" stroke="#202238" stroke-width="7"/>
+    <path fill="#f99315" stroke="#18172a" stroke-width="5" d="M-25-52h57v18h-57ZM-25 97h57v26h-57Z"/>
+    <use xlink:href="#foot" y="141"/>
+  </g>
+  <g id="diagonal">
+    <path d="m0 5 43 49 42-49" fill="none" stroke="#652e26" stroke-width="18"/>
+    <path d="m0 5 43 45 42-45" fill="none" stroke="#f39818" stroke-width="11"/>
+    <path d="M5 4l38 40L81 4" fill="none" stroke="#ffd15b" stroke-width="3"/>
+    <use xlink:href="#bolt" transform="translate(43 51) scale(.72)"/>
+  </g>
+  <g id="blade">
+    <path d="M-42 3 35-14l9 9v15l-77 21-9-10Z" fill="#161932" stroke="#100f24" stroke-width="4"/>
+    <path d="M-42 3 35-14l9 9-81 22Z" fill="#b6bbcc"/>
+    <path d="M-37 16 44-5V7l-78 21Z" fill="url(#knife)"/>
+    <path stroke="#fff0af" stroke-width="3" d="M-40 4l75-17"/>
+    <path fill="#ed8416" d="M-40 5l8 4v16l-8-6Z"/>
+  </g>
+</defs>
+<path d="M780 324 1448 266l181 154-647 91Z" fill="none" stroke="#101329" stroke-width="31"/>
+<path d="M781 316 1448 258l182 153-648 92-201-187" fill="none" stroke="#62617c" stroke-width="13"/>
+<path d="M777 312 1447 255l183 152-650 91-201-188" fill="none" stroke="#b5b5be" stroke-width="3"/>
+<use xlink:href="#foot" transform="translate(796 323) scale(.85)"/>
+<use xlink:href="#foot" transform="translate(1448 263) scale(.85)"/>
+<path d="M1085 508 1202 492m126-17 117-17" stroke="#101526" stroke-width="16"/>
+<path d="M1087 507 1203 490m126-17 116-16" stroke="#eb9d25" stroke-width="9" stroke-dasharray="15 11"/>
+<use xlink:href="#foot" transform="translate(977 510) scale(1.23)"/>
+<use xlink:href="#foot" transform="translate(1629 421) scale(1.18)"/>
+<g transform="matrix(1 -.106 0 1 872 189)">
+  <use xlink:href="#mast" x="0" y="60"/>
+  <use xlink:href="#mast" x="652" y="60"/>
+  <path d="M-23-2 0-24h655l26 16-19 15Z" stroke="#171327" stroke-width="5" fill="#626782"/>
+  <path stroke="#e2c0a3" stroke-width="3" d="M-8-11h661"/>
+  <path d="M0 12H652M0 57h652" stroke="#25182d" stroke-width="18"/>
+  <use xlink:href="#diagonal" x="25"/><use xlink:href="#diagonal" x="110"/>
+  <use xlink:href="#diagonal" x="195"/><use xlink:href="#diagonal" x="280"/>
+  <use xlink:href="#diagonal" x="365"/><use xlink:href="#diagonal" x="450"/>
+  <use xlink:href="#diagonal" x="535"/>
+  <path fill="url(#yellow)" stroke="#4e2637" stroke-width="3" d="M5 0h645v16H5Zm0 52h645v13H5Z"/>
+  <path stroke="#fff0a0" stroke-width="3" d="M9 1h638M9 53h641"/>
+  <path d="M24-14Q72-49 143-36L354-5" fill="none" stroke="#201d34" stroke-width="13"/>
+  <path d="M27-17Q72-52 143-39L354-8" fill="none" stroke="#73718b" stroke-width="3" stroke-dasharray="12 3"/>
+  <g id="end">
+    <path d="M-33-13h75v85h-75Z" fill="url(#yellow)" stroke="#15172e" stroke-width="6"/>
+    <path d="M-28 0h61v58h-61Z" fill="url(#steel)"/>
+    <path d="M-24 16h53v22h-53Z" fill="url(#stripe)"/>
+    <path d="M-25-11h62v7h-62Z" fill="#fff5a4"/>
+    <use xlink:href="#bolt" x="-20" y="48"/><use xlink:href="#bolt" x="24" y="48"/>
+    <use xlink:href="#lamp" transform="translate(5 -29) scale(.71)"/>
+  </g>
+  <use xlink:href="#end" x="643"/>
+</g>
+<!-- Copper and blue ore on the exposed ledges. -->
+<path fill="#2e425d" d="m927 334 106-10v35l-106 10Zm426-45 82-7v34l-82 9Z"/>
+<path fill="#58a7a5" d="M938 341h15v7h-15Zm27-4h9v7h-9Zm-11 15h10v9h-10Zm40-14h12v9h-12Zm368-28h11v8h-11Zm16-14h10v9h-10Zm28 6h15v8h-15Z"/>
+<path fill="#d47b4e" d="M938 344h11v7h-11Zm27-3h7v6h-7Zm-11 14h6v8h-6Zm40-14h8v8h-8Zm368-27h7v6h-7Zm16-14h6v8h-6Zm28 6h10v7h-10Z"/>
+<g transform="translate(1325 454) skewY(-8)">
+  <path fill="#14152d" stroke="#111022" stroke-width="6" d="M-54-5l-19-18h97l29 19v63h-97l-29-20v-62Z"/>
+  <path fill="#6d657e" d="M-51-5l-19-16h93l26 16Z"/>
+  <path fill="#383855" d="M-52 2h100v51h-100Z"/>
+  <path fill="#11182a" d="M-41 8h80v25h-80Z"/>
+  <path fill="#5aefbf" d="M-36 12h13v17h-13Zm16 0h13v17h-13Zm16 0H9v17H-4Z"/>
+  <path fill="#ffbf38" d="M13 12h12v17H13Zm-63-34h14l19 18h-15Zm55 0h14L40-4H25Zm-46 61h21v8h-21Z"/>
+  <path fill="#ff6147" d="M15 39h22v8H15Z"/>
+  <path fill="url(#knife)" d="M-33-27h16v13h-16Zm4-42h9v44h-9Z"/>
+  <path fill="#26283f" d="M-35-72h21v10h-21Zm0 19h21v5h-21Zm0 14h21v5h-21Z"/>
+  <path fill="#9b8da4" opacity=".36" d="M-30-77v-18h-14v-11h17v9h8v20Zm-14-38v-9h-16v-14h24v23Z"/>
+</g>
+<!-- Suspended drive and helical bit. -->
+<g transform="translate(1225 174)">
+  <ellipse cx="1" cy="252" rx="90" ry="12" fill="#ffa025" opacity=".34"/>
+  <circle cy="245" r="86" fill="url(#light)"/>
+  <path fill="url(#knife)" stroke="#0c1227" stroke-width="7" d="M-23 34h46v168L0 250l-23-48Z"/>
+  <path fill="#101630" d="M6 55h12v149H6Z"/>
+  <use xlink:href="#blade" transform="translate(0 204) scale(.5 .61)"/>
+  <use xlink:href="#blade" transform="translate(0 180) scale(.78 .91)"/>
+  <use xlink:href="#blade" y="149"/><use xlink:href="#blade" y="118"/>
+  <path fill="url(#knife)" stroke="#101329" stroke-width="6" d="M-47 20h94v48l-17 29h-60l-17-29Z"/>
+  <path fill="#ce5b15" stroke="#15162a" stroke-width="4" d="M-38 83h76v16h-76Z"/>
+  <path fill="#ffbe21" d="M-37 83h59v8h-59Z"/>
+  <path d="M-55 55h110v16H-55Z" fill="url(#stripe)"/>
+  <g transform="skewY(-6)">
+    <path d="M-90-51l28-20h127l24 17V52L62 70H-75l-15-15Z" fill="#222337" stroke="#111128" stroke-width="6"/>
+    <path d="M-90-51l28-20h127l24 17-21 3Z" fill="#87849b"/>
+    <path d="M-81-47H57V63H-81Z" fill="url(#steel)"/>
+    <path d="M-92-38h29v83h-29Zm139 0h29v83H47Z" fill="url(#yellow)" stroke="#15192d" stroke-width="5"/>
+    <path d="M-54-40H37v84H-54Z" fill="#181c34"/>
+    <circle cx="-8" r="33" fill="#292b41" stroke="#a6abc1" stroke-width="8" stroke-dasharray="11 6"/>
+    <circle cx="-8" r="27" fill="#2a3047" stroke="url(#knife)" stroke-width="6"/>
+    <path d="M-10-26v53M-34 0h53" stroke="#9193a7" stroke-width="6"/>
+    <circle cx="-8" r="12" fill="#e59333" stroke="#17192e" stroke-width="4"/>
+    <path fill="#6af9d7" d="M-45 51h48v5h-48Zm53 0h14v5H8Z"/>
+    <path stroke="#fff9b4" stroke-width="4" d="M-84-52H60"/>
+    <use xlink:href="#bolt" x="-78" y="32"/><use xlink:href="#bolt" x="60" y="32"/>
+    <use xlink:href="#lamp" transform="translate(60 -81) scale(.81)"/>
+  </g>
+  <path fill="none" stroke="#ffcb68" stroke-width="5" d="M-21 240l-16-11m44 10 16-12m20-17 8-12m-103 9-7-11m-16-16-8-6m149 32 14-4"/>
+  <path fill="#fffcc0" d="M-6 239H7v13H-6Zm-34-26h6v6h-6Zm70 14h5v5h-5Zm8-33h7v7h-7Zm-57 14h4v4h-4Z"/>
+</g>
+<!-- Rising vapor and flecks of hot metal. -->
+<path opacity=".26" fill="#fff9d4" d="M1142 407h-15v-12h-26v-24h-18v-20h-12v-22h43v31h11v24h17Zm149 0v-25h19v-35h22v-20h36v36h-22v20h-28v24Z"/>
+<path fill="#ffca64" d="M995 343h6v6h-6Zm30-43h4v4h-4Zm73 22h6v6h-6Zm24-9h4v4h-4Zm-62 26h4v4h-4Zm240-53h6v6h-6Zm109 87h5v5h-5Zm183-163h4v4h-4Zm-514 170h7v7h-7Z"/>
+
+<!-- Foreground, forge leathers and shoulder pads. -->
+<defs>
+  <linearGradient id="coat" x2=".8" y2=".37">
+    <stop stop-color="#494161"/><stop offset=".36" stop-color="#25243c"/>
+    <stop offset=".88" stop-color="#101526"/><stop offset="1" stop-color="#483754"/>
+  </linearGradient>
+  <linearGradient id="sunskin" x1="0" y1=".9" x2="1" y2=".15">
+    <stop stop-color="#914036"/><stop offset=".58" stop-color="#bd6240"/><stop offset="1" stop-color="#f79c5f"/>
+  </linearGradient>
+  <linearGradient id="bronze" x1=".08" x2=".97" y2=".2">
+    <stop stop-color="#7e321b"/><stop offset=".14" stop-color="#c8610f"/><stop offset=".64" stop-color="#ffab19"/><stop offset=".9" stop-color="#ffd842"/><stop offset="1" stop-color="#ffed72"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".38" y2="1">
+    <stop stop-color="#135474"/><stop offset=".56" stop-color="#13758a"/><stop offset=".94" stop-color="#30c4b5"/><stop offset="1" stop-color="#9ffee0"/>
+  </linearGradient>
+  <g id="lens">
+    <path fill="#1f1724" d="M-12-11H116V82H-12Z"/>
+    <path fill="#e68b29" d="M-4-5h113v79H-4Z"/>
+    <path fill="#ffcc51" d="M-4-5h113v6H-4Z"/>
+    <path fill="#0e172c" d="M1 0h103v69H1Z"/>
+    <path fill="url(#glass)" d="M6 5h93v59H6Z"/>
+    <path fill="#092f42" d="M6 5h93v9H15v50H6Z"/>
+    <path fill="#101f35" d="M49 22h20v29H49Z"/>
+    <path fill="#92ffec" d="M49 22h8v9h-8Z"/>
+    <path fill="#a5ffed" opacity=".29" d="M16 47 56 5h29L30 64H16Zm36 17L99 15v10L61 64Z"/>
+    <path fill="#d6fff1" d="M15 14h21v7H22v11h-7Z"/>
+    <path fill="#94fff2" d="M87 45h5v14H69v-4h18Z"/>
+  </g>
+</defs>
+<path fill="url(#coat)" stroke="#100e22" stroke-width="10" d="M5 558V429l44-63 171-45 175 6 117 25 61 55 68 147Z"/>
+<path fill="#59546a" d="M5 468v-40l45-61 164-41-68 67Z"/>
+<path fill="#171931" d="M6 461l129-40 36 125H9Z"/>
+<path fill="url(#yellow)" d="M7 464l130-38 12 38L7 505Z"/>
+<path fill="#753434" d="M8 493l140-40 3 12L8 505Z"/>
+<path fill="#5d5674" d="M22 419l95-26 5 12-100 30Z"/>
+<path fill="#352637" d="M123 384l89-27 30 201h-71Z"/>
+<path fill="url(#bronze)" stroke="#130f23" stroke-width="8" d="M133 380l69-19 25 188h-55Z"/>
+<path fill="#1e2037" d="M138 383l14-4 35 169h-10Zm262-20 70-9-47 206h-58Z"/>
+<path fill="url(#yellow)" stroke="#130f23" stroke-width="8" d="M414 356l65-7-45 208h-53Z"/>
+<path fill="#a94522" d="M457 359l14-4-44 200h-10Z"/>
+<path fill="#7e4037" stroke="#120f23" stroke-width="10" d="M207 307l182-7-8 98-66 54-79-25Z"/>
+<path fill="#391d2e" d="M217 353l157-3v33l-80 43-64-22Z"/>
+<path fill="#32314c" stroke="#131124" stroke-width="7" d="M196 384l27-19 101 77-57 32Zm212-19 21 30-69 75-34-26Z"/>
+<path fill="#575474" d="M204 382l20-11 86 69-71-36Zm205-11 11 20-67 52Z"/>
+<path fill="#151931" stroke="#101123" stroke-width="9" d="M170 476l265 5-10 68H175Z"/>
+<path stroke="#866044" stroke-width="3" stroke-dasharray="9 5" d="M211 489l175 4"/>
+<defs><g id="buckle">
+  <path fill="url(#knife)" stroke="#141022" stroke-width="5" d="M-29-20h58v41h-58Z"/>
+  <path fill="#492938" d="M-21-11h42v22h-42Z"/>
+  <path fill="#fed66b" d="M-12-15h24v30h-24Z"/>
+  <path fill="#3d3145" d="M-29-3h58v7h-58Z"/>
+</g></defs>
+<use xlink:href="#buckle" transform="translate(187 472) rotate(-8)"/>
+<use xlink:href="#buckle" transform="translate(415 473) rotate(12)"/>
+<path fill="#050f1e" d="M252 504h100v41H252Z"/>
+<path fill="url(#stripe)" d="M260 511h84v19h-84Z"/>
+<path fill="url(#flecks)" opacity=".42" d="M27 435l110-42 37 147H18Z"/>
+<!-- Cuboid face, warm cheek and square turquoise shop glasses. -->
+<g transform="translate(5 14) rotate(-6 326 213)">
+  <path fill="#67343c" stroke="#170f21" stroke-width="11" d="M130 124l72-26h264l-1 230-45 39-193 11-97-58Z"/>
+  <path fill="url(#sunskin)" d="M209 121h251v209l-22 20-206 17-23-12Z"/>
+  <path fill="#e08953" d="M425 242h35v76h-35Zm-199 8h40v36h-40Z"/>
+  <path fill="#692e32" d="M209 350l251-22-15 24-216 20Z"/>
+  <path fill="#77312d" d="M209 111h251v60H223v70h-14Z"/>
+  <path fill="#ffbe6d" d="M447 162h14v138h-6v-45h-8Z"/>
+  <path fill="url(#flecks)" d="M218 130h243v198l-235 38Z"/>
+  <path fill="#803a35" d="M253 280h20v16h-20Zm160-9h17v11h-17Zm-166 39h8v9h-8Zm42-30h8v9h-8Z"/>
+  <path fill="#2a1727" d="M138 130l70-7v53l-12 11v43l-34-14v48l-24-5Z"/>
+  <!-- Wide crooked smile, a tooth caught in the light. -->
+  <path fill="#632431" d="M248 298l26 5 99-6 61-18-20 42-40 18-62-2-32-10Z"/>
+  <path fill="#30152a" d="M252 298l30 6 93-7 60-18-18 28-46 20-51 4-46-12Z"/>
+  <path fill="#ffe7bb" d="M260 297l27 5 88-6 56-16-17 23-41 14-74 5-25-10Z"/>
+  <path fill="#fff7d4" d="M365 298l59-14-10 10-48 13Z"/>
+  <path fill="#c37559" d="M266 301l18 3 11 14-19-7Z"/>
+  <path fill="#ef8371" d="M356 326l-24 3 5-5h19Z"/>
+  <path fill="#633036" d="M243 290h22v9h-14v11h-8Zm180-15h15v13h-7v-6h-8Z"/>
+  <path d="M130 165l97 28v42l-97-24Z" fill="#151526"/>
+  <path fill="#24203a" stroke="#161225" stroke-width="7" d="M127 164l61 18v92l-61-23Z"/>
+  <path fill="url(#yellow)" d="M136 175l39 13v70l-39-13Z"/>
+  <path fill="#8b3d25" d="M136 195l39 12v27l-39-13Z"/>
+  <path fill="#e9b03c" d="M126 184l9-9v69l-9 7Z"/>
+  <path stroke="#1b1022" stroke-width="21" d="M192 205h282"/>
+  <path fill="#6b2d2e" d="M210 248h224v22H214Z"/>
+  <use xlink:href="#lens" transform="translate(208 169) scale(1.09 1.06)"/>
+  <use xlink:href="#lens" transform="translate(363 169) scale(.98 1.06)"/>
+  <path fill="#1c1122" d="M320 213l48 2 22 16v89l-21 20h-49l-13-24v-91Z" opacity=".73"/>
+  <path fill="#944536" stroke="#351a28" stroke-width="6" d="M329 218h36l16 10v88l-13 14h-42l-17-16v-85Z"/>
+  <path fill="url(#sunskin)" d="M330 231h48v84h-48Z"/>
+  <path fill="#ffc481" d="M314 227l14-7h37l12 9-47 5Z"/>
+  <path fill="#ffb676" d="M370 230h8v80h-8Z"/>
+  <path fill="#753037" d="M313 230l17 4v81l-17-6Z"/>
+  <path fill="#622735" d="M329 315h51l-14 13h-37Z"/>
+  <path fill="#fc9262" d="M336 294h20v10h-20Z"/>
+  <!-- Helmet crown and lamp. -->
+  <path fill="#8b3618" stroke="#191225" stroke-width="10" d="M103 116V72l53-39h35l20-17h192l43 27 14 47 23 9v39l-266 18Z"/>
+  <path fill="url(#bronze)" d="M111 78l52-38h38l21-18h175l43 28 15 52-260 23Z"/>
+  <path fill="#ffc846" d="M117 74l45-34 119 9-67 27Z"/>
+  <path fill="#8a3219" d="M184 123l33-60 51-22-28 75Zm169-96 40 17 16 56-20 5Z"/>
+  <path fill="#ffbd27" d="M198 116l28-52 52-23-27 69Z"/>
+  <path fill="#fff293" d="M202 44l20-21h175l18 12H262l-15 13Z"/>
+  <path fill="#fdd24b" d="M396 37l36 16 16 47h-26Z"/>
+  <path fill="url(#flecks)" d="M114 82l85-31 31-21h168l38 25 14 50-259 19Z"/>
+  <path fill="#67231c" stroke="#1b1022" stroke-width="9" d="M96 95l108 15 265-22 29 22v27l-283 21-119-29Z"/>
+  <path fill="url(#bronze)" d="M102 100l102 13 273-19 15 12v23l-278 17-112-25Z"/>
+  <path fill="#ffde60" d="M104 102l100 11 269-20 16 12-277 20Z"/>
+  <path fill="#883317" d="M104 106l108 19v21l-108-25Z"/>
+  <path d="M224 136l240-16" stroke="#fec036" stroke-width="4"/>
+  <path fill="#1d1d35" stroke="#141224" stroke-width="8" d="M294 47h90l10 13v72l-91 7-11-12Z"/>
+  <path fill="#5d5974" d="M300 53h78v8h-71v65h-7Z"/>
+  <path fill="#fe8915" d="M313 65h74v59l-74 5Z"/>
+  <path fill="#ffdb55" d="M318 70h64v48l-64 5Z"/>
+  <circle fill="url(#light)" cx="348" cy="95" r="95"/>
+  <path fill="#fffddc" d="M326 75h49v38h-49Z"/>
+  <use xlink:href="#bolt" transform="translate(158 105) scale(.83)"/>
+</g>
+<!-- Raised forearm, squared gauntlet and the brewery's brass tankard. -->
+<path fill="url(#coat)" stroke="#0c1022" stroke-width="11" d="M460 361l78 6 57 64 93-38 71 79-69 77H446Z"/>
+<path fill="#444462" d="M463 358l59 8 42 39-64 8Z"/>
+<path fill="#ffad23" d="M481 389l60-5 24 25-56 11Z"/>
+<path fill="#444661" stroke="#111124" stroke-width="8" d="M635 449l111-91 58 39-111 121Z"/>
+<path fill="url(#bronze)" d="M655 474l88-98 31 23-86 96Z"/>
+<g transform="rotate(8 634 335)">
+  <path d="M694 253h78l27 24v89l-26 26h-76" fill="none" stroke="#131022" stroke-width="49"/>
+  <path d="M694 253h78l27 24v89l-26 26h-76" fill="none" stroke="#555575" stroke-width="33"/>
+  <path d="M714 242h60l32 29v92l-34 31h-68" fill="none" stroke="#babed0" stroke-width="7"/>
+  <g id="finger">
+    <path fill="#23243b" stroke="#121125" stroke-width="7" d="M735 256l23-11h62l19 17v33l-20 9h-67l-17-14Z"/>
+    <path fill="#544765" d="M740 259l21-9h55l15 12-72 9Z"/>
+    <path fill="#37324d" d="M758 272l59-7v30l-59 2Z"/>
+    <path fill="#b06849" d="M820 261l14 6v22l-14 5Z"/>
+    <path fill="#de984f" d="M758 250h57l6 5h-62Z"/>
+    <path fill="#62516b" d="M767 276h33v12h-33Z"/>
+  </g>
+  <use xlink:href="#finger" y="48"/><use xlink:href="#finger" y="97"/>
+  <path fill="#171321" stroke="#160f20" stroke-width="10" d="M519 212l38-22h142l32 22v207l-36 21H551l-32-23Z"/>
+  <path fill="url(#bronze)" d="M522 221h205v185l-40 21H551l-29-19Z"/>
+  <path fill="#682a22" d="M522 217l27 20 2 178-29-17Z"/>
+  <path fill="#fc8611" d="M549 229h29v173h-29Z"/>
+  <path fill="#ffc928" d="M579 232h20v174h-20Z"/>
+  <path fill="#ffef8a" d="M585 239h8v157h-8Z"/>
+  <path fill="#bc4c10" d="M647 236h45v170h-45Z"/>
+  <path fill="#823017" d="M692 226l34-15v192l-34 8Z"/>
+  <path fill="#ffce49" d="M718 227h8v168h-8Z"/>
+  <path fill="url(#flecks)" d="M524 237h198v160H524Z"/>
+  <g id="band">
+    <path fill="#201b2a" d="M508 194h229v34l-33 18H546l-38-20Z"/>
+    <path fill="url(#knife)" d="M512 196h221v26l-32 17H548l-36-17Z"/>
+    <path fill="#64617b" d="M513 196l36 12v31l-36-17Z"/>
+    <path fill="#303047" d="M699 201l34-5v26l-34 17Z"/>
+    <path fill="#fdf2c6" d="M516 197h213l-27 11H547Z"/>
+    <path fill="#e39d2a" d="M550 211h148v19H550Z"/>
+    <use xlink:href="#bolt" x="564" y="220"/><use xlink:href="#bolt" x="683" y="220"/>
+  </g>
+  <use xlink:href="#band" y="192"/>
+  <path fill="#ffdf6f" d="M604 262h59l21 20v55l-21 21h-59l-19-20v-56Z"/>
+  <path fill="#302033" d="M607 270h52l17 16v47l-17 17h-52l-15-16v-48Z"/>
+  <path fill="url(#yellow)" d="M602 285h65v16h-23v36h-19v-36h-23Z"/>
+  <path fill="#fff4a1" d="M602 285h65v5h-65Z"/>
+  <!-- Stepped head of foam with a soft cream highlight and drips. -->
+  <path fill="#e0ac64" stroke="#54283a" stroke-width="7" d="M501 172h21v-18h24v-21h42v14h18v-30h45v13h17v22h37v18h22v21h14v28h-30v-8h-33v-11h-26v20h-29v-12h-36v14h-29v45h-26v-42h-20v-19h-11Z"/>
+  <path fill="#ffebad" d="M504 171h20v-16h26v-20h35v14h24v-29h39v14h16v21h39v16h20v22h13v20h-23v-12h-31v-9h-36v18h-20v-11h-46v12h-28v42h-15v-37h-17v-20h-16Z"/>
+  <path fill="#fffde3" d="M524 155h25v-20h36v14h24v-29h39v12h15v23h-33v14h-21v19h-31v-6h-32v12h-25v-13h-13v-10h16Zm151 1h23v17h18v16h-25v-12h-16Z"/>
+  <path fill="#fff7c9" d="M573 111h13v12h-13Zm90-23h18v19h-18Zm-139 28h10v10h-10Zm204 20h13v13h-13ZM505 242h9v13h-9v-13Zm38 36h10v12h-10Z"/>
+  <path fill="#c98736" d="M651 231h15v18h-15Zm-95 114h9v10h-9Z"/>
+  <path fill="#ffe788" d="M654 231h6v13h-6Zm50 105h8v8h-8ZM684 296h6v7h-6Zm-136 24h10v10h-10Z"/>
+</g>
+</svg>

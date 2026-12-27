@@ -1,10 +1,10 @@
-# TitanQuarry · Подробное руководство · 0.15.0-rc.3
+# TitanQuarry · Подробное руководство · 0.15.0-rc.4
 
 [English](README.md) · [Русский](docs/ru.md) · [Español](docs/es.md) · [Հայերեն](docs/hy.md)
 
 Мод для Minecraft Java 1.20.1 и Forge 47.4.32. Дополнительные моды и шейдеры не нужны.
 
-[Скачать для Forge 1.20.1](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.3/TitanQuarry-1.20.1-0.15.0-rc.3.jar) · [Как работает вал](demo/0.15.0-rc.3/deployment.mp4) · [Посмотреть обучение](demo/0.15.0-rc.1/first-shift.mp4) · [Установка](#установка)
+[Скачать для Forge 1.20.1](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.4/TitanQuarry-1.20.1-0.15.0-rc.4.jar) · [Как работает вал](https://aleksandreev2.github.io/TitanQuarry/media/deployment.mp4) · [Посмотреть обучение](demo/0.15.0-rc.1/first-shift.mp4) · [Установка](#установка)
 
 ## Первый карьер
 
@@ -69,7 +69,7 @@
 ## Установка
 
 1. В лаунчере выбери профиль Minecraft 1.20.1 с [Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html).
-2. Закрой игру и скопируй [TitanQuarry-1.20.1-0.15.0-rc.3.jar](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.3/TitanQuarry-1.20.1-0.15.0-rc.3.jar) в папку `mods` профиля. При обновлении убери из неё старый JAR. На выделенном сервере установи ту же версию на сервер и на клиенты. С версии 0.15.0 RC1 изменился сетевой протокол настроек. Обнови обе стороны вместе.
+2. Закрой игру и скопируй [TitanQuarry-1.20.1-0.15.0-rc.4.jar](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.4/TitanQuarry-1.20.1-0.15.0-rc.4.jar) в папку `mods` профиля. При обновлении убери из неё старый JAR. На выделенном сервере установи ту же версию на сервер и на клиенты. С версии 0.15.0 RC1 изменился сетевой протокол настроек. Обнови обе стороны вместе.
 3. В творческом режиме найди «Карьер „Титан“» на вкладке редстоуна или используй команду `/give @s titan:quarry`.
 
 Первый запуск лучше провести в отдельном мире. Бур действительно разрушает блоки, включая обычные строительные материалы. Складывание механизма не возвращает породу.

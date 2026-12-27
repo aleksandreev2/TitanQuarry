@@ -14,7 +14,7 @@ This runs the JUnit tests and remaps the mod for Forge. Install the following fi
 in the profile’s `mods` directory. Keep the `-unobfuscated.jar` for development.
 
 ```text
-build/libs/TitanQuarry-1.20.1-0.15.0-rc.3.jar
+build/libs/TitanQuarry-1.20.1-0.15.0-rc.4.jar
 ```
 
 On Windows, run `.\build-titan.ps1` in PowerShell if Java has trouble with
@@ -48,3 +48,16 @@ from the in-game workshop as `run/workshop-*.png`.
 
 For a 12-second deployment capture, append `-Precord`. Leave the window at
 1280 × 720 and allow 2.5 GiB for the 720 raw frames in `run/titan-deploy.rgba`.
+
+## Artwork and project links
+
+Edit [the drill emblem](media/titan-logo.svg) and [the Mechanic banner](media/mechanic-banner.svg) directly in SVG. The site uses the vectors. Forge needs a square PNG, and the repository and link previews use a wide PNG.
+
+With Python, Playwright and its Chromium browser installed, run these commands from the project root to refresh both exports.
+
+```sh
+python tools/export_brand.py logo
+python tools/export_brand.py banner --output docs/media/mechanic-banner.png
+```
+
+After publishing on Modrinth or CurseForge, set the corresponding HTTPS project URL in `platformUrls` in [site.js](site.js). Replace the matching pending label under the download links in the [README](../README.md) and the [Russian](ru.md), [Spanish](es.md) and [Armenian](hy.md) versions.
