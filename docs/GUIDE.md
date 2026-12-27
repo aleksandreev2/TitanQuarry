@@ -4,7 +4,7 @@
 
 ## Installation
 
-Use **Minecraft Java Edition 1.20.1** with **Forge 47.4.32**. Close the game, remove any older TitanQuarry JAR from the profile's `mods` folder, then put `TitanQuarry-1.20.1-0.15.0-rc.4.jar` there. In multiplayer, install the same build on the server and every client.
+Use **Minecraft Java Edition 1.20.1** with **Forge 47.4.32**. Close the game, remove any older TitanQuarry JAR from the profile's `mods` folder, then put `TitanQuarry-1.20.1-0.15.0-rc.5.jar` there. In multiplayer, install the same build on the server and every client.
 
 The mod follows Minecraft's language setting. English, Russian, Spanish and Armenian are available. Other languages fall back to English.
 

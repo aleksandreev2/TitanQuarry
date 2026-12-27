@@ -4,11 +4,11 @@
 
 [English](../README.md) · **Русский** · [Español](es.md) · [Հայերեն](hy.md)
 
-**Minecraft Java 1.20.1 · Forge 47.4.32 · 0.15.0-rc.4**
+**Minecraft Java 1.20.1 · Forge 47.4.32 · 0.15.0-rc.5**
 
 Поставь ядро на землю, стену или потолок. Лебёдки раздвинут рельсы, зубчатый вал освободит путь для рамы, а после запуска бур начнёт копать шахту или тоннель.
 
-[Скачать мод (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.4/TitanQuarry-1.20.1-0.15.0-rc.4.jar) · [Посмотреть все рецепты](https://aleksandreev2.github.io/TitanQuarry/?lang=ru#recipes) · [Подробное руководство](../GUIDE.ru.md)
+[Скачать мод (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.5/TitanQuarry-1.20.1-0.15.0-rc.5.jar) · [Посмотреть все рецепты](https://aleksandreev2.github.io/TitanQuarry/?lang=ru#recipes) · [Подробное руководство](../GUIDE.ru.md)
 
 <!-- Distribution links: replace each pending label with the project page once published. -->
 <sub>Modrinth · CurseForge — на проверке</sub>

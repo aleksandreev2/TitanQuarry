@@ -78,8 +78,11 @@ public final class RigRenderer implements BlockEntityRenderer<Rig> {
         int paint,wearStage;
         final int light;
         private record Flare(Matrix4f model,float power,int color) {}
-        final List<Flare> lights=new ArrayList<>(16);
-        final List<Matrix4f> footprints=new ArrayList<>(10);
+        // Packs such as Photon disable blending for the eyes pass, exposing the black
+        // backing of each sprite. Leave bloom and shadows to the pack when it is active.
+        final boolean overlays=!ShaderPacks.CURRENT.active();
+        final List<Flare> lights=overlays ? new ArrayList<>(16) : List.of();
+        final List<Matrix4f> footprints=overlays ? new ArrayList<>(10) : List.of();
         Mesh(PoseStack p,VertexConsumer v,MachineLighting illumination,int light) {
             this.p=p;
             this.v=v;
@@ -98,7 +101,7 @@ public final class RigRenderer implements BlockEntityRenderer<Rig> {
         @Override void scale(float s) { p.scale(s,s,s); }
 
         @Override void halo(float x,float y,float z,float radius,float strength) {
-            if (strength<=0) return;
+            if (!overlays || strength<=0) return;
             Vector3f eye=p.last().pose().transformPosition(x,y,z,new Vector3f());
             float size=radius*p.last().pose().getScale(new Vector3f()).x;
             Matrix4f m=new Matrix4f().translation(eye.x,eye.y,eye.z+size*.28f).scale(size);
@@ -106,6 +109,7 @@ public final class RigRenderer implements BlockEntityRenderer<Rig> {
         }
 
         @Override void beam(float strength) {
+            if (!overlays) return;
             // Two crossing planes along the turning lens axis keep the shaft visible from above.
             int color=emergency ? ALARM : AMBER;
             var m=new Matrix4f(p.last().pose()).translate(0,0,.68f);
@@ -114,6 +118,7 @@ public final class RigRenderer implements BlockEntityRenderer<Rig> {
         }
 
         @Override void pool(float x,float y,float z,float radius,float strength,boolean ground) {
+            if (!overlays) return;
             Matrix4f m=new Matrix4f(p.last().pose()).translate(x,y,z);
             if (ground) m.rotateX(-(float)Math.PI*.5f);
             if (!illumination.surface(m)) return;
@@ -121,7 +126,7 @@ public final class RigRenderer implements BlockEntityRenderer<Rig> {
         }
 
         @Override void contact(float x,float z,float halfWidth,float halfDepth) {
-            if (!distant) footprints.add(new Matrix4f(p.last().pose()).translate(x,-.493f,z)
+            if (overlays && !distant) footprints.add(new Matrix4f(p.last().pose()).translate(x,-.493f,z)
                 .rotateX(-(float)Math.PI*.5f).scale(halfWidth,halfDepth,1));
         }
 

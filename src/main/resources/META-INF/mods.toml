@@ -4,7 +4,7 @@ license="TitanQuarry Non-Commercial License 1.0"
 issueTrackerURL="https://github.com/aleksandreev2/TitanQuarry/issues"
 [[mods]]
 modId="titan"
-version="0.15.0-rc.4"
+version="0.15.0-rc.5"
 displayName="TitanQuarry"
 logoFile="titan-logo.png"
 logoBlur=true

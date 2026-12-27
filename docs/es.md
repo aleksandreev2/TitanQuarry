@@ -4,11 +4,11 @@
 
 [English](../README.md) · [Русский](ru.md) · [Español](es.md) · [Հայերեն](hy.md)
 
-**Minecraft Java 1.20.1 · Forge 47.4.32 · 0.15.0-rc.4**
+**Minecraft Java 1.20.1 · Forge 47.4.32 · 0.15.0-rc.5**
 
 Coloca un solo bloque y observa cómo se despliegan los raíles de la cantera. El rodillo dentado despeja el terreno a medida que avanza. Después, el taladro puede excavar un pozo o abrir un túnel en la roca.
 
-[Descargar el mod (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.4/TitanQuarry-1.20.1-0.15.0-rc.4.jar) · [Ver todas las recetas en español](https://aleksandreev2.github.io/TitanQuarry/?lang=es#recipes)
+[Descargar el mod (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.5/TitanQuarry-1.20.1-0.15.0-rc.5.jar) · [Ver todas las recetas en español](https://aleksandreev2.github.io/TitanQuarry/?lang=es#recipes)
 
 <!-- Distribution links: replace each pending label with the project page once published. -->
 <sub>Modrinth · CurseForge — en revisión</sub>
