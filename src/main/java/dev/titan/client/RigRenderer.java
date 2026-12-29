@@ -58,6 +58,16 @@ public final class RigRenderer implements BlockEntityRenderer<Rig> {
         var offset=camera.subtract(rig.getBlockPos().getCenter());
         machine.cameraDepth=(float)(offset.x*rig.dig().getStepX()+offset.y*rig.dig().getStepY()+offset.z*rig.dig().getStepZ());
         machine.distant=rig.getBlockPos().distToCenterSqr(camera)>NEAR_SQ && rig.target().distToCenterSqr(camera)>NEAR_SQ;
+        if(rig.dig()==Direction.DOWN && rig.has(Upgrade.SIDE_DRILL)) {
+            var side=rig.side;
+            machine.sideDirection=side.direction();
+            machine.sideTop=side.top();
+            machine.sideIndex=side.index();
+            machine.sideCutting=side.cutting();
+            machine.sidePhase=Math.min(Rig.CUT,(side.phase()+(side.cutting() ? partial : 0))*Rig.CUT/rig.cutTicks());
+            machine.sideDeployment=(side.deployment()+(side.state()==SideDrill.State.LOWERING ? partial : 0))/SideDrill.DEPLOY;
+            machine.nearSide=machine.distant && side.top()>0 && side.target(rig).distToCenterSqr(camera)<=NEAR_SQ;
+        }
         machine.controls();
         machine.powerPack(deploy,spin);
         if (rig.dig()==Direction.UP) poses.mulPose(Axis.ZP.rotationDegrees(180));
@@ -161,7 +171,7 @@ public final class RigRenderer implements BlockEntityRenderer<Rig> {
             return switch(rgb) {
                 case RIM, IRON, SILVER -> 0;
                 case GOLD -> 1;
-                case SHAFT,COPPER,TURBO,GREEN,PLATE,RED_POLE,BLUE_POLE,DIAMOND,QUARTZ -> 2;
+                case SHAFT,COPPER,TURBO,GREEN,PLATE,RED_POLE,BLUE_POLE,DIAMOND,QUARTZ,SIDE_TRIM -> 2;
                 case DARK, GASKET -> 3;
                 case BRASS -> 4;
                 case STEEL -> 5;

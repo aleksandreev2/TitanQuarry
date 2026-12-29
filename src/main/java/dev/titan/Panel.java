@@ -13,7 +13,7 @@ public final class Panel extends AbstractContainerMenu {
     public static final int STORAGE_X=136, STORAGE_Y=74, BAG_X=STORAGE_X, BAG_Y=148;
     public static final int SUPPLY_X=14, FUEL_Y=76, PAYMENT_Y=101;
     public static final int MODULE_Y=13;
-    public static final int PREV=2,NEXT=3,RESIZE=4;
+    public static final int SIDE_DRILL=-2,PREV=2,NEXT=3,RESIZE=4;
     private final DataSlot page=DataSlot.standalone();
     public int page() { return page.get(); }
     public int pages() { return (rig.tier.slots+26)/27; }
@@ -124,6 +124,7 @@ public final class Panel extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id) {
         if(!stillValid(p)) return false;
+        if(id==SIDE_DRILL) return !p.isSpectator() && rig.cycleSide();
         if(id==0 || id==1) return rig.command(id);
         if(id==PREV && page()>0) { page.set(page()-1); return true; }
         if(id==NEXT && page()+1<pages()) { page.set(page()+1); return true; }

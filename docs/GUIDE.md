@@ -67,9 +67,16 @@ Press **Pause** and Shift-click a module in your inventory to install it. Shift-
 | [Diamond Drill Bit](../demo/0.12.0/fortune.png) | Applies Fortune III. |
 | [Precision Drill Bit](../demo/0.12.0/silk.png) | Applies Silk Touch. |
 | Drainage Pump | Removes water and lava, storing lava sources as fuel. |
+| [Side Drill](RECIPES.md#side-drill) | Bores a square tunnel from a downward shaft while the main drill keeps descending. |
 | [Storage Module ×2, ×3 or ×5](RECIPES.md#storage-modules) | Multiplies the stack limit in each output slot. |
 
 With a base stack size of 64, a ×5 module holds 320 items per slot. Click to take one normal stack, or Shift-click to take as much as fits. Empty any excess before removing the module.
+
+### Side Drill
+
+Pause a downward quarry, install the module and click **Off** above the quarry name. The button cycles through **Left**, **Forward**, **Right**, **Back** and **Off** as seen from the controls looking across the shaft. Press **Start**. Changing the direction starts a new tunnel.
+
+The side drill needs two layers of rock above the entire opening and four blocks of clearance below it for the main carriage. A 5 × 5 quarry cuts a 5 × 5 tunnel up to 128 blocks long. The drill checks the roof before each slice and stops if the cover becomes too thin. It also stops at liquids, containers and protected blocks. Both drills share storage, fuel and wear.
 
 ### Water and lava
 
@@ -133,7 +140,7 @@ The single-player owner and server operators with permission level 2 or higher c
 
 | Panel or tablet message | What to do |
 | --- | --- |
-| Frame blocked | Check the coordinates shown on the control panel. Move containers or mine ores in the frame's path. It will recheck the area and continue. |
+| Frame blocked | Check the coordinates on the control panel. Move any containers in the way. The frame mines ore as it unfolds and waits if storage fills up. Bedrock and protected blocks stop it. |
 | Drill blocked | Clear the obstruction. The drill waits without using fuel or durability, then resumes unless you paused or retracted it. |
 | Finding rock | The head is crossing a gap. It skips air and, without a pump, liquids. If you move a target, the head adjusts its path. A new material gets a fresh cut. |
 | Storage full | Empty the output or add a chest against the core. Even the Creative Titan needs storage. |

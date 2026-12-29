@@ -14,7 +14,7 @@ This runs the JUnit tests and remaps the mod for Forge. Install the following fi
 in the profile’s `mods` directory. Keep the `-unobfuscated.jar` for development.
 
 ```text
-build/libs/TitanQuarry-1.20.1-0.15.0-rc.5.jar
+build/libs/TitanQuarry-1.20.1-0.16.0-beta.2.jar
 ```
 
 On Windows, run `.\build-titan.ps1` in PowerShell if Java has trouble with

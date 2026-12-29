@@ -38,7 +38,7 @@ El Minititán excava un área fija de **5 × 5 bloques**. Coloca los materiales 
 ## Del primer bloque a la primera carga
 
 1. **Elige el lugar.** Para un pozo, mira hacia la zona de excavación y coloca el núcleo en el suelo. Para un túnel, colócalo en la pared, en el centro del borde inferior de la entrada.
-2. **Deja sitio para los raíles.** El armazón empieza a despejar el terreno al desplegarse, incluso antes de encender el taladro. Si hay un cofre o una mena en su camino, el panel te dará las coordenadas.
+2. **Deja sitio para los raíles.** Al desplegarse, el armazón despeja el terreno y extrae las menas incluso antes de encender el taladro. Si un cofre bloquea el paso, el panel te dará sus coordenadas.
 3. **Comprueba los límites.** Haz clic derecho en el núcleo y pulsa **Límites**. Durante 45 segundos verás el contorno turquesa de la primera capa y un cuadrado dorado sobre el primer bloque.
 4. **Enciende el taladro.** Vuelve a abrir el panel, pon carbón o un cubo con lava en **Combustible** y pulsa **Iniciar**.
 5. **Recoge lo extraído.** Usa **Mayús + clic izquierdo** en el panel o coloca un cofre junto al núcleo para recoger los materiales automáticamente.

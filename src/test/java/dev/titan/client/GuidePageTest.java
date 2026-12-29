@@ -16,7 +16,7 @@ public class GuidePageTest {
         assertEquals(pages.length,new HashSet<>(ids).size());
         int prev=-1;
         for(String id:List.of("start","shaft","tunnel","bounds","fuel","storage","pause","stops",
-                "hammer","mechanic","repair","titan","super","colossus","creative","modules","tablet","beer","treat")) {
+                "hammer","mechanic","repair","titan","super","colossus","creative","modules","tablet","side_drill","beer","treat")) {
             int next=ids.indexOf(id);
             assertTrue(id,next>prev);
             prev=next;
@@ -46,8 +46,9 @@ public class GuidePageTest {
                         assertTrue(lang+" "+key,labels.has(key) && !labels.get(key).getAsString().isBlank());
                     }
                 }
-                assertEquals(Set.of("mini_quarry","quarry","super_quarry","colossus","hammer","beer","creative_quarry","turbine","tablet"),recipes);
-                for(String key:List.of("titan.craft.tablet","titan.craft.tablet_open"))
+                assertEquals(Set.of("mini_quarry","quarry","super_quarry","colossus","hammer","beer","creative_quarry","turbine","tablet","side_drill"),recipes);
+                for(String key:List.of("titan.craft.tablet","titan.craft.tablet_open","item.titan.side_drill",
+                        "titan.upgrade.side_drill","titan.craft.side_drill"))
                     assertTrue(lang+" "+key,labels.has(key) && !labels.get(key).getAsString().isBlank());
                 for(String id:recipes) if(!id.equals("creative_quarry"))
                     assertNotNull(id,getClass().getResource("/data/titan/recipes/"+id+".json"));

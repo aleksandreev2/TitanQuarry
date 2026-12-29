@@ -117,9 +117,9 @@ public class EquipmentTest {
         }
     }
 
-    @Test public void pumpAndStorageBadgesAreVisibleAndDistinct() throws Exception {
+    @Test public void pumpStorageAndSideDrillBadgesAreVisibleAndDistinct() throws Exception {
         var badges=new HashSet<Integer>();
-        for(String item:new String[]{"pump","chest_2","chest_3","chest_5"}) {
+        for(String item:new String[]{"pump","chest_2","chest_3","chest_5","side_drill"}) {
             try(var in=getClass().getResourceAsStream("/assets/titan/textures/item/"+item+".png")) {
                 assertNotNull("missing icon "+item,in);
                 var image=ImageIO.read(in);

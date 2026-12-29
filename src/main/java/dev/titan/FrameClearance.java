@@ -29,10 +29,10 @@ final class FrameClearance {
         held=null;
     }
 
-    // Do not demolish machinery, inventories, building parts or ore while placing a rig.
+    // Ores follow the same impact, protection and storage checks as the surrounding rock.
     private static boolean terrain(BlockState s) {
-        if(s.hasBlockEntity() || s.is(Tags.Blocks.ORES)) return false;
-        return s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.BASE_STONE_NETHER)
+        if(s.hasBlockEntity()) return false;
+        return s.is(Tags.Blocks.ORES) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.BASE_STONE_NETHER)
             || s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.TERRACOTTA)
             || s.is(BlockTags.LEAVES) || s.is(BlockTags.FLOWERS)
             || s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY) || s.is(Blocks.SANDSTONE)

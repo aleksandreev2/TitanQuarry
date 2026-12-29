@@ -22,14 +22,15 @@ final class RecipesScreen extends Screen {
     private static final int INK=0xff161720,GOLD=0xffffbe40,IVORY=0xfffff7e7,MINT=0xff80ecb5;
     private static final int MODULES=7,SUPPLIES=14;
     private static final String[] IDS={"mini_quarry","quarry","super_quarry","colossus","hammer","beer","creative_quarry",
-        "turbine","economizer","armor","separator","fortune","silk","tablet","pump","chest_2","chest_3","chest_5"};
+        "turbine","economizer","armor","separator","fortune","silk","tablet","pump","chest_2","chest_3","chest_5","side_drill"};
 
     final Screen parent;
     private final ItemStack[] results={new ItemStack(Titan.MINI.get()),new ItemStack(Titan.ITEM.get()),
         new ItemStack(Titan.ADVANCED.get()),new ItemStack(Titan.COLOSSUS.get()),new ItemStack(Titan.HAMMER.get()),
         new ItemStack(Titan.BEER.get()),new ItemStack(Titan.CREATIVE.get()),Upgrade.TURBINE.stack(),
         Upgrade.ECONOMIZER.stack(),Upgrade.ARMOR.stack(),Upgrade.SEPARATOR.stack(),Upgrade.FORTUNE.stack(),Upgrade.SILK.stack(),
-        new ItemStack(Titan.TABLET.get()),Upgrade.PUMP.stack(),Upgrade.CHEST_2.stack(),Upgrade.CHEST_3.stack(),Upgrade.CHEST_5.stack()};
+        new ItemStack(Titan.TABLET.get()),Upgrade.PUMP.stack(),Upgrade.CHEST_2.stack(),Upgrade.CHEST_3.stack(),Upgrade.CHEST_5.stack(),
+        Upgrade.SIDE_DRILL.stack()};
     private final ItemStack table=new ItemStack(Items.CRAFTING_TABLE);
     private final ItemStack[] cells=new ItemStack[OUTPUT+1];
     private int left,top,selected,marked=-1;
@@ -156,7 +157,10 @@ final class RecipesScreen extends Screen {
         var module=Upgrade.of(results[selected]);
         if(module!=null) {
             line1=module.effect();
-            line2=tr(module.bitHead() ? "bit" : module.storage() ? "storage" : module==Upgrade.PUMP ? "pump" : "slot");
+            line2=tr(switch(module) {
+                case PUMP, SIDE_DRILL -> module.id;
+                default -> module.bitHead() ? "bit" : module.storage() ? "storage" : "slot";
+            });
         } else if(results[selected].getItem() instanceof BlockItem item && item.getBlock() instanceof CoreBlock core) {
             int side=core.tier.maxWidth();
             line1=tr(creative ? "creative_size" : "area",side,side);

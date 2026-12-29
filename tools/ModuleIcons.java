@@ -7,7 +7,7 @@ import javax.imageio.ImageIO;
 class ModuleIcons {
     static final int INK=0x171721,IRON=0x657185,ST=0x354055,HI=0xdaf0f5,GOLD=0xffb329,BRASS=0xb5631e;
     static final String[] names={"turbine","economizer","armor","separator","fortune","silk",
-        "pump","chest_2","chest_3","chest_5"};
+        "pump","chest_2","chest_3","chest_5","side_drill"};
     static BufferedImage img;
     static Graphics2D g;
     static void box(int x,int y,int w,int h,int c){g.setColor(new Color(c));g.fillRect(x,y,w,h);}
@@ -103,6 +103,24 @@ class ModuleIcons {
                 for(int y=15;y<=23;y+=4) box(17,y,6,2,trim);
                 box(i==9 ? 17 : 21,17,2,2,trim);
                 box(i==7 ? 17 : 21,21,2,2,trim);
+            }
+            case 10 -> {
+                // Left-facing auger with a stepped steel flute, brass collar and teal drive.
+                box(18,7,10,18,INK);box(19,9,8,14,0x14636b);
+                box(20,9,6,4,0x2cd5ca);box(21,9,4,1,HI);
+                box(21,14,6,4,INK);box(21,15,4,2,0x91fcf1);
+                box(20,19,6,2,0x199eab);
+                box(14,6,7,20,INK);box(16,8,4,16,BRASS);
+                box(16,9,4,11,GOLD);box(16,10,4,2,0xffeda7);
+                shape(INK,2,15,15,7,17,7,17,25,15,25,2,17);
+                shape(0x7492ae,4,16,15,10,15,22);
+                shape(HI,4,16,15,10,15,16);
+                for(int x:new int[]{8,12}){
+                    int y=x==8 ? 13 : 11;
+                    shape(ST,x,y,x+2,y-1,x+5,32-y+1,x+3,32-y);
+                    box(x,y,2,2,0x94bbc8);
+                }
+                box(4,15,3,2,HI);
             }
         }
     }

@@ -25,7 +25,8 @@ public final class PanelScreen extends AbstractContainerScreen<Panel> {
     private final ItemStack emerald=new ItemStack(Items.EMERALD);
     private final ItemStack coal=new ItemStack(Items.COAL);
     private static final int SURVEY=-1;
-    private Button power,fold,size,prev,next,survey;
+    private Button power,fold,size,prev,next,survey,heading;
+    private final ItemStack sideIcon=Upgrade.SIDE_DRILL.stack();
     private EditBox input;
     private int previousWidth;
     private Component status,tip;
@@ -52,6 +53,7 @@ public final class PanelScreen extends AbstractContainerScreen<Panel> {
         survey=key(SURVEY,68,206,57,20);
         survey.setMessage(tr("bounds.inspect"));
         size=key(RESIZE,9,124,116,20);
+        heading=key(SIDE_DRILL,12,32,110,20);
         if(menu.pages()>1) {
             prev=key(PREV,231,55,18,16);
             next=key(NEXT,279,55,18,16);
@@ -125,7 +127,13 @@ public final class PanelScreen extends AbstractContainerScreen<Panel> {
                 button(g,l,t,width,h,active,isHoveredOrFocused(),primary);
                 int ink=!active ? MUTED : primary ? INK : IVORY;
                 var f=PanelScreen.this.font;
-                if(id==SURVEY) {
+                if(id==SIDE_DRILL) {
+                    centeredFit(g,f,getMessage(),l+width/2,t+6,width-24,active ? AQUA : MUTED);
+                    if(active) for(int i=-3;i<=3;i++) {
+                        int a=l+width-7-Math.abs(i);
+                        g.fill(a,t+9+i,a+2,t+10+i,GOLD);
+                    }
+                } else if(id==SURVEY) {
                     fit(g,f,getMessage(),l+(width-Math.min(width-6,f.width(getMessage())))/2,t+6,width-6,active ? AQUA : MUTED);
                 } else if(id==NEXT || id==PREV) {
                     int sign=id==NEXT ? 1 : -1;
@@ -175,6 +183,18 @@ public final class PanelScreen extends AbstractContainerScreen<Panel> {
     private void refresh() {
         boolean edit=editing();
         boolean valid=input==null || rig.tier.allows(side());
+        heading.visible=rig.has(Upgrade.SIDE_DRILL);
+        heading.active=heading.visible && rig.dig()==net.minecraft.core.Direction.DOWN && !rig.running && !edit;
+        if(heading.visible) {
+            String dir=switch(rig.side.direction()) {
+                case 0 -> "left";
+                case 1 -> "front";
+                case 2 -> "right";
+                case 3 -> "back";
+                default -> "off";
+            };
+            heading.setMessage(tr("branch."+dir));
+        }
         power.setMessage(tr(rig.running ? "pause" : "start"));
         power.active=!rig.broken() && !edit;
         fold.setMessage(tr(rig.open ? "close" : "open"));
@@ -236,6 +256,22 @@ public final class PanelScreen extends AbstractContainerScreen<Panel> {
         int x=mx-leftPos,y=my-topPos;
         if(moduleTooltip(g,mx,my)) return;
         if(!menu.getCarried().isEmpty()) return;
+        if(heading.visible && x>=9 && x<125 && y>=9 && y<54) {
+            var lines=new ArrayList<Component>();
+            lines.add(sideIcon.getHoverName().copy().withStyle(ChatFormatting.GOLD));
+            if(rig.dig()!=net.minecraft.core.Direction.DOWN) lines.add(tr("branch.shaft"));
+            else {
+                lines.add(tr(rig.running ? "branch.lock" : "branch.aim").copy().withStyle(ChatFormatting.AQUA));
+                lines.add(tr("branch.tunnel",rig.width,rig.width,Rig.LIMIT));
+                if(rig.side.top()>0) {
+                    lines.add(tr("branch.entry",rig.getBlockPos().getY()-rig.side.top()+1));
+                    if(!rig.running) lines.add(tr("branch.reset").copy().withStyle(ChatFormatting.GOLD));
+                } else lines.add(tr("branch.clearance",rig.side.requiredDepth(rig)));
+                lines.add(tr("branch.roof").copy().withStyle(ChatFormatting.GRAY));
+            }
+            g.renderComponentTooltip(font,lines,mx,my);
+            return;
+        }
         if(x>=132 && x<menu.rackLeft()-2 && y>=9 && y<53) {
             g.renderTooltip(font,tip,mx,my);
             return;
@@ -392,8 +428,13 @@ public final class PanelScreen extends AbstractContainerScreen<Panel> {
         p.translate(leftPos,topPos,0);
         frame(g,0,0,imageWidth,imageHeight);
         g.fill(9,9,125,69,INK);
-        g.fill(10,10,124,54,0xff9b5928);
-        QuarryScene.draw(g,11,11,rig,partial);
+        if(heading.visible) {
+            g.fill(10,10,124,54,RECESS);
+            g.renderFakeItem(sideIcon,13,13);
+        } else {
+            g.fill(10,10,124,54,0xff9b5928);
+            QuarryScene.draw(g,11,11,rig,partial);
+        }
         g.fill(10,54,124,68,rig.tier.color);
         g.fill(10,54,124,55,0x65ffffff);
         g.fill(10,67,124,68,0x45000000);
@@ -447,7 +488,23 @@ public final class PanelScreen extends AbstractContainerScreen<Panel> {
         if(len>0) g.fill(14,y,14+len,y+3,color);
     }
 
+    private Component sideStatus() {
+        if(rig.dig()!=net.minecraft.core.Direction.DOWN) return tr("branch.shaft");
+        if(rig.side.direction()<0) return tr("branch.choose");
+        return switch(rig.side.state()) {
+            case LOWERING -> tr("branch.lower");
+            case UNSAFE -> tr("branch.unsafe");
+            case WAITING,CUTTING -> rig.side.top()==0 ? tr("branch.wait") : tr("range",rig.side.index()/(rig.width*rig.width));
+            case DONE -> tr("state.end");
+            default -> tr("state."+rig.side.state().name().toLowerCase(Locale.ROOT));
+        };
+    }
+
     @Override protected void renderLabels(GuiGraphics g,int mx,int my) {
+        if(heading.visible) {
+            fit(g,font,sideIcon.getHoverName(),32,12,88,GOLD);
+            fit(g,font,sideStatus(),32,22,88,rig.side.halted() ? RED : IVORY);
+        }
         var name=title.copy().withStyle(ChatFormatting.BOLD);
         centeredFit(g,font,name,67,57,106,INK);
         int room=menu.rackLeft()-147;

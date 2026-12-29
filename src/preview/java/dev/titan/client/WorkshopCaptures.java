@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 public final class WorkshopCaptures {
     private static final String[] IDS={
         "mini_quarry","quarry","super_quarry","colossus","hammer","beer","tablet",
-        "turbine","economizer","armor","separator","fortune","silk","pump","chest_2","chest_3","chest_5"
+        "turbine","economizer","armor","separator","fortune","silk","pump","chest_2","chest_3","chest_5","side_drill"
     };
     private static int next;
     private static Screen current;

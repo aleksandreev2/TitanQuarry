@@ -19,6 +19,7 @@ enum GuidePage {
     CREATIVE("tiers","creative_quarry"),
     MODULES("tiers","turbine"),
     TABLET("work","tablet"),
+    SIDE_DRILL("work","side_drill"),
     BEER("extra","beer"),
     TREAT("extra","beer");
 

@@ -33,6 +33,7 @@ final class GuideIllustration {
             case "beer" -> recipe(page.recipe,new ItemStack(Titan.BEER.get()),GOLD);
             case "modules" -> recipe(page.recipe,dev.titan.Upgrade.TURBINE.stack(),GLOW);
             case "tablet" -> recipe(page.recipe,new ItemStack(Titan.TABLET.get()),AQUA);
+            case "side_drill" -> recipe(page.recipe,dev.titan.Upgrade.SIDE_DRILL.stack(),GOLD);
             case "hammer", "mechanic", "repair", "treat" -> lesson(page.id);
             default -> cutaway(page.id);
         }

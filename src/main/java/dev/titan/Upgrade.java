@@ -11,7 +11,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 /** The order defines the compact render mask. Saved racks contain ordinary registered items. */
 public enum Upgrade {
-    TURBINE, ECONOMIZER, ARMOR, SEPARATOR, FORTUNE, SILK, PUMP, CHEST_2, CHEST_3, CHEST_5;
+    TURBINE, ECONOMIZER, ARMOR, SEPARATOR, FORTUNE, SILK, PUMP, CHEST_2, CHEST_3, CHEST_5, SIDE_DRILL;
 
     public final String id=name().toLowerCase(Locale.ROOT);
     private RegistryObject<Item> item;

@@ -29,8 +29,10 @@ public final class FrameContacts {
     private final Rig rig;
     private final ArrayList<VoxelShape> parts=new ArrayList<>(36);
     private int minX,minZ,maxX,maxZ,width;
+    private int indexedDirection,indexedReach;
     private int lastExtension=-1,lastFeet=-1,lastUpgrades;
     private PathPlan.Head lastHead;
+    private SidePose lastSide;
     private boolean dirty=true;
     private Direction right,along,out;
     private double x0,y0,z0;
@@ -64,9 +66,14 @@ public final class FrameContacts {
     void update() {
         if(rig.extension==0 || rig.isRemoved()) { release(); return; }
         dirty=true;
-        if(width==rig.width) return;
+        // Grow only the selected arm in 32-block increments, without probing chunks.
+        int dir=rig.side.top()>0 ? rig.side.direction() : -1;
+        int reach=dir<0 ? 0 : (rig.side.index()/(rig.width*rig.width)+31)&~31;
+        if(width==rig.width && dir==indexedDirection && reach==indexedReach) return;
         release();
         width=rig.width;
+        indexedDirection=dir;
+        indexedReach=reach;
         var world=rig.getLevel();
         var cells=BY_LEVEL.computeIfAbsent(world,k->new Long2ObjectOpenHashMap<>());
         right=rig.front().getClockWise();
@@ -76,8 +83,8 @@ public final class FrameContacts {
         var p=rig.getBlockPos().getCenter().relative(right,(width&1)==0 ? -.5 : 0);
         x0=p.x; y0=p.y; z0=p.z;
         boolean wall=rig.dig().getAxis().isHorizontal();
-        BlockPos a=rig.local(-width/2-3,-2,-6);
-        BlockPos b=rig.local((width-1)/2+3,width+3,wall ? Rig.LIMIT+1 : 1);
+        BlockPos a=rig.local(-width/2-3-(dir==0 ? reach : 0),-2-(dir==3 ? reach : 0),-6);
+        BlockPos b=rig.local((width-1)/2+3+(dir==2 ? reach : 0),width+3+(dir==1 ? reach : 0),wall ? Rig.LIMIT+1 : 1);
         minX=Math.min(a.getX(),b.getX())>>5; maxX=Math.max(a.getX(),b.getX())>>5;
         minZ=Math.min(a.getZ(),b.getZ())>>5; maxZ=Math.max(a.getZ(),b.getZ())>>5;
         for(int x=minX;x<=maxX;x++) for(int z=minZ;z<=maxZ;z++)
@@ -141,19 +148,58 @@ public final class FrameContacts {
         double a=Math.max(0,Math.min(1,(t-start)/(end-start)));
         return a*a*a*(10+a*(6*a-15));
     }
+    /** Rotate portal coordinates around the centre of the shaft before applying the mounting transform. */
+    private void sideBox(double x,double y,double z,double w,double h,double d) {
+        double centre=-(width+1)*.5;
+        z-=width*.5;
+        switch(lastSide.direction()) {
+            case 0 -> box(z,y,centre-x,d,h,w);
+            case 1 -> box(x,y,centre+z,w,h,d);
+            case 2 -> box(-z,y,centre+x,d,h,w);
+            case 3 -> box(-x,y,centre-z,w,h,d);
+        }
+    }
+
+    private void sideContacts(SidePose p) {
+        double latch=p.latch();
+        sideBox(0,0,.04+.1*latch,1.48*latch,.55*latch,.42*latch);
+        if(p.size()<.001f) return;
+        double size=p.size(),drop=p.drop(),height=p.height(),depth=p.depth(),span=2*p.post();
+        for(int s=-1;s<=1;s+=2) {
+            double anchor=s*p.anchor(),post=s*p.post();
+            sideBox(anchor,-drop*.5,.12,.12*size,drop+.12*size,.17*size);
+            sideBox(anchor,-drop,(.11+depth)*.5,.15*size,.17*size,Math.abs(depth-.11)+.08*size);
+            sideBox(post,-drop-height*.5,depth,.19*size,height+.28*size,.25*size);
+            sideBox(post,p.y(),depth+.05*size,.35*size,.51*size,.52*size);
+        }
+        sideBox(0,-drop,depth,span+.25*size,.175*size,.19*size);
+        if(height>.01) sideBox(0,-drop-height,depth,span+.25*size,.15*size,.17*size);
+        sideBox(0,p.y(),depth,span,.3*size,.27*size);
+        sideBox(p.x(),p.y(),depth,.88*size,.78*size,.83*size);
+        double length=depth-p.tip();
+        sideBox(p.x(),p.y(),p.tip()+length*.5,.41*size,.41*size,length);
+    }
+
     private void rebuild() {
         dirty=false;
         int feet=0;
         for(int i=0;i<4;i++) feet=(feet<<5) | rig.foundation.span(i);
         var head=rig.head(0);
+        var side=rig.side;
+        var portal=rig.has(Upgrade.SIDE_DRILL) && rig.dig()==Direction.DOWN
+            ? SidePose.at(width,side.direction(),side.top(),side.index(),
+                Math.min(Rig.CUT,side.phase()*(float)Rig.CUT/rig.cutTicks()),
+                side.deployment()/(float)SideDrill.DEPLOY,rig.extension/(float)Rig.DEPLOY) : null;
         // Paused, scanning and cutting machines often keep the same pose for many ticks.
         if(!parts.isEmpty() && lastExtension==rig.extension && feet==lastFeet && head.equals(lastHead)
-            && lastUpgrades==rig.upgradeMask()) return;
+            && lastUpgrades==rig.upgradeMask() && Objects.equals(lastSide,portal)) return;
         lastUpgrades=rig.upgradeMask();
         lastHead=head;
+        lastSide=portal;
         lastExtension=rig.extension;
         lastFeet=feet;
         parts.clear();
+        if(portal!=null) sideContacts(portal);
         double t=rig.extension/(double)Rig.DEPLOY, span=(width+1)*.5;
         float reach=DeploymentMotion.reach((float)t,(float)span),run=DeploymentMotion.run((float)t,(float)span);
         boolean wall=rig.dig().getAxis().isHorizontal();

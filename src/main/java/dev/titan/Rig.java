@@ -47,6 +47,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
     private DropPlan output;
     private boolean checkExport, sortPending;
     public final UpgradeRack upgrades;
+    public final SideDrill side=new SideDrill();
     private int upgradeMask, speedCredit, fuelCredit, wearDebt;
     // Separate from both the output and the automation capability. A mined emerald is never a tip.
     public final ItemStackHandler payment=new ItemStackHandler(1) {
@@ -136,8 +137,8 @@ public final class Rig extends BlockEntity implements MenuProvider {
         }
         return true;
     }
-    private int lightStage=-1, lightIndex=-1, lightLayer=-1;
-    BlockPos mobileLight;
+    private int lightStage=-1, lightIndex=-1, lightLayer=-1, sideLightIndex=-1;
+    BlockPos mobileLight, sideLight;
 
     public Rig(BlockPos pos, BlockState state) {
         super(Titan.RIG.get(),pos,state);
@@ -192,6 +193,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
         if(level!=null && level.isClientSide) return; // Observers get the same authoritative mask.
         int oldTicks=cutTicks();
         upgradeMask=upgrades.mask();
+        if(!has(Upgrade.SIDE_DRILL)) side.reset(-1);
         if(!has(Upgrade.PUMP)) pump=null;
         phase=phase*cutTicks()/oldTicks;
         sortPending=has(Upgrade.SEPARATOR);
@@ -221,9 +223,16 @@ public final class Rig extends BlockEntity implements MenuProvider {
         return true;
     }
     public boolean canResize() { return !running && index==0 && phase==0; }
+    boolean cycleSide() {
+        if(running || dig()!=Direction.DOWN || !has(Upgrade.SIDE_DRILL)) return false;
+        side.reset(side.direction()==3 ? -1 : side.direction()+1);
+        sync();
+        return true;
+    }
     public boolean resize(int side) {
         if(!canResize() || !tier.allows(side) || side==width) return false;
         width=side;
+        this.side.reset(this.side.direction());
         pump=null;
         measuredState=null;
         previousInset=contactInset=0;
@@ -280,6 +289,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
             obstruction=null;
         } else if (id==2 && !tier.creative()) return resize(tier.next(width));
         else return false;
+        side.pause();
         if(!waitingForRoom()) state = !open ? State.CLOSING : extension<DEPLOY ? State.OPENING : State.READY;
         sync();
         return true;
@@ -288,6 +298,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
     public static void tick(Level level, BlockPos pos, BlockState block, Rig rig) {
         if (level.isClientSide) {
             rig.oldAngle = rig.angle;
+            rig.side.clientTick(rig);
             if (rig.state == State.CUTTING) {
                 rig.angle += 17+80f/rig.cutTicks();
                 if (rig.phase<rig.cutTicks()) rig.phase++;
@@ -304,6 +315,12 @@ public final class Rig extends BlockEntity implements MenuProvider {
         }
         rig.work((ServerLevel)level);
         if(rig.isRemoved()) return;
+        if(rig.running && rig.open && rig.extension==DEPLOY && rig.has(Upgrade.SIDE_DRILL)
+            && rig.state!=State.FULL && rig.state!=State.EMPTY && rig.state!=State.CHUNK && rig.state!=State.BLOCKED) {
+            rig.side.tick((ServerLevel)level,rig);
+            if(rig.isRemoved()) return;
+            if(rig.broken()) rig.stop(State.BROKEN);
+        }
         // Background drainage may fill the tank mid-cut without changing the drill state.
         if(rig.tankChanged) rig.sync();
         if(rig.open && !rig.waitingForRoom() && (rig.extension==2 || rig.extension==48 || rig.extension==88 ||
@@ -334,7 +351,8 @@ public final class Rig extends BlockEntity implements MenuProvider {
         if(seekFrom>=0) cell=travelTime==0 ? seekFrom : PathPlan.nearest(width,head(0));
         int layer=litLayers(cell);
         boolean refresh=lightStage<0 || (stage>0 && (level.getGameTime()+worldPosition.hashCode())%80==0);
-        if (stage==lightStage && cell==lightIndex && layer==lightLayer && !refresh) return;
+        int tunnel=stage==3 ? side.lightIndex(this) : -1;
+        if (stage==lightStage && cell==lightIndex && layer==lightLayer && tunnel==sideLightIndex && !refresh) return;
         var grid=LightGrid.get(level);
         if(stage==3 && lightStage==3 && layer==lightLayer && !refresh)
             grid.follow(level,this,cell);
@@ -342,6 +360,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
         lightStage=stage;
         lightIndex=cell;
         lightLayer=layer;
+        sideLightIndex=tunnel;
     }
 
     private void work(ServerLevel level) {
@@ -391,7 +410,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
             p=target();
             if (level.isOutsideBuildHeight(p) || !level.getWorldBorder().isWithinBounds(p)
                 || (!dig().getAxis().isVertical() && index>=width*width*LIMIT)) {
-                stop(State.END);
+                finishPrimary(State.END);
                 return;
             }
             if (!level.hasChunkAt(p)) { change(State.CHUNK); return; }
@@ -415,7 +434,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
                 return;
             }
         }
-        if(s.is(Blocks.BEDROCK)) { stop(State.BEDROCK); return; }
+        if(s.is(Blocks.BEDROCK)) { finishPrimary(State.BEDROCK); return; }
         if(s.hasBlockEntity() || s.getDestroySpeed(level,p)<0 || s.is(Blocks.NETHER_PORTAL)
             || s.is(Blocks.END_PORTAL_FRAME)) { waitForObstacle(p,s); return; }
         if(phase>0 && measuredState!=null && !s.is(measuredState.getBlock())) retarget();
@@ -440,7 +459,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
             setChanged();
             return;
         }
-        if (!tier.creative() && fuel<=0 && !refuel()) { change(State.EMPTY); return; }
+        if (!ensureFuel()) { change(State.EMPTY); return; }
         int duration=cutTicks();
         if (phase<duration) {
             change(State.CUTTING);
@@ -448,12 +467,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
             setChanged();
             if (phase<duration) return;
         }
-        ItemStack tool = new ItemStack(Items.DIAMOND_PICKAXE);
-        if(has(Upgrade.FORTUNE)) tool.enchant(Enchantments.BLOCK_FORTUNE,3);
-        else if(has(Upgrade.SILK)) tool.enchant(Enchantments.SILK_TOUCH,1);
-        var actor = FakePlayerFactory.getMinecraft(level);
-        var drops = Block.getDrops(s,level,p,null,actor,tool);
-        var failure=removeMaterial(level,p,s,actor,drops,false);
+        var failure=cut(level,p,s);
         if(failure!=null) {
             if(!isRemoved() && running) {
                 if(failure==State.FULL) change(failure);
@@ -461,6 +475,38 @@ public final class Rig extends BlockEntity implements MenuProvider {
             }
             return;
         }
+        if(has(Upgrade.TURBINE)) speedCredit+=duration*13-tier.ticks*10;
+        previousInset=contactInset;
+        contactInset=0;
+        measuredState=null;
+        seekFrom=-1;
+        phase=travelTime=travelTick=0;
+        index++;
+        if(broken()) { stop(State.BROKEN); return; }
+        BlockPos next=target();
+        state=level.hasChunkAt(next) && !passable(level.getBlockState(next)) ? State.CUTTING : State.SEEKING;
+        sync();
+    }
+
+    private void finishPrimary(State reason) {
+        if(has(Upgrade.SIDE_DRILL) && side.room(this) && !side.halted()) change(reason);
+        else stop(reason);
+    }
+
+    boolean ensureFuel() { return tier.creative() || fuel>0 || refuel(); }
+
+    private ItemStack drillTool() {
+        var tool=new ItemStack(Items.DIAMOND_PICKAXE);
+        if(has(Upgrade.FORTUNE)) tool.enchant(Enchantments.BLOCK_FORTUNE,3);
+        else if(has(Upgrade.SILK)) tool.enchant(Enchantments.SILK_TOUCH,1);
+        return tool;
+    }
+
+    State cut(ServerLevel level,BlockPos p,BlockState s) {
+        var actor=FakePlayerFactory.getMinecraft(level);
+        var drops=Block.getDrops(s,level,p,null,actor,drillTool());
+        var failure=removeMaterial(level,p,s,actor,drops,false);
+        if(failure!=null) return failure;
         fuel=Math.max(0,fuel-cutCost());
         if(has(Upgrade.ECONOMIZER) && (tier.cost*3)%4!=0) fuelCredit^=1;
         if(wearOn) {
@@ -473,17 +519,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
         var debris=s.is(Tags.Blocks.ORES) || s.getSoundType()==SoundType.METAL
             ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.CRIT;
         level.sendParticles(debris,p.getX()+.5,p.getY()+.5,p.getZ()+.5,7,.24,.24,.24,.13);
-        if(has(Upgrade.TURBINE)) speedCredit+=duration*13-tier.ticks*10;
-        previousInset=contactInset;
-        contactInset=0;
-        measuredState=null;
-        seekFrom=-1;
-        phase=travelTime=travelTick=0;
-        index++;
-        if(broken()) { stop(State.BROKEN); return; }
-        BlockPos next=target();
-        state=level.hasChunkAt(next) && !passable(level.getBlockState(next)) ? State.CUTTING : State.SEEKING;
-        sync();
+        return null;
     }
 
     void noteSpill(BlockPos pos) {
@@ -556,6 +592,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
 
     private void stop(State reason) {
         if(state==State.BLOCKED) forgetObstacle();
+        if(side.cutting()) side.pause();
         resumeAfterRepair=reason==State.BROKEN && running;
         running=false;
         phase=0;
@@ -601,7 +638,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
     }
     State clearForFrame(ServerLevel level,BlockPos p,BlockState s) {
         var actor=FakePlayerFactory.getMinecraft(level);
-        var drops=Block.getDrops(s,level,p,null,actor,new ItemStack(Items.IRON_PICKAXE));
+        var drops=Block.getDrops(s,level,p,null,actor,s.is(Tags.Blocks.ORES) ? drillTool() : new ItemStack(Items.IRON_PICKAXE));
         return removeMaterial(level,p,s,actor,drops,true);
     }
     /** Both the drill and the outriggers respect the same protection and inventory transaction. */
@@ -693,7 +730,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
         if (next!=state) { state=next; sync(); }
     }
 
-    private void sync() {
+    void sync() {
         tankChanged=false;
         setChanged();
         if (level!=null && !level.isClientSide)
@@ -703,6 +740,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
     @Override public CompoundTag getUpdateTag() {
         var n = new CompoundTag();
         n.putInt("UpgradeMask",upgradeMask);
+        side.save(n);
         if(upgrades.getSlots()>tier.modules) n.putBoolean("LegacySocket",true);
         n.putInt("SpeedCredit",speedCredit);
         n.putInt("FuelCredit",fuelCredit);
@@ -775,6 +813,7 @@ public final class Rig extends BlockEntity implements MenuProvider {
             upgradeMask=n.getInt("UpgradeMask");
         }
         speedCredit=Math.floorMod(n.getInt("SpeedCredit"),13);
+        side.load(n,this);
         fuelCredit=n.getInt("FuelCredit")&1;
         phase=Math.min(cutTicks(),Math.max(0,n.getInt("Phase")));
         measuredState=n.contains("CutState")
@@ -810,6 +849,8 @@ public final class Rig extends BlockEntity implements MenuProvider {
     @Override public AABB getRenderBoundingBox() {
         int depth=index/(width*width)+1;
         for(int corner=0;corner<4;corner++) depth=Math.max(depth,foundation.span(corner));
-        return new AABB(worldPosition,local(0,width+1,depth)).inflate(width/2+5);
+        var bounds=new AABB(worldPosition,local(0,width+1,depth)).inflate(width/2+5);
+        if(side.top()>0) bounds=bounds.minmax(new AABB(side.target(this)).inflate(width+2));
+        return bounds;
     }
 }

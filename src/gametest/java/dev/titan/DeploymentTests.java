@@ -310,7 +310,7 @@ public final class DeploymentTests {
     }
 
     @GameTest(template="empty",batch="titan_deploy")
-    public static void protectedRockAndOreStayInPlace(GameTestHelper h) {
+    public static void bedrockStopsTheFrameButReplacingItWithOreAllowsOpening(GameTestHelper h) {
         var r=site(h,Direction.DOWN);
         var pos=PORT.offset(-3,0,-1);
         h.setBlock(pos,Blocks.BEDROCK);
@@ -318,10 +318,38 @@ public final class DeploymentTests {
         int stopped=r.extension;
         h.assertTrue(r.state==Rig.State.OBSTRUCTED && h.absolutePos(pos).equals(r.obstruction),"missing coordinates");
         h.assertBlockPresent(Blocks.BEDROCK,pos);
+        h.assertTrue(stopped>0 && stopped<49,"frame passed through bedrock");
         h.setBlock(pos,Blocks.DIAMOND_ORE);
-        tick(r,30);
-        h.assertBlockPresent(Blocks.DIAMOND_ORE,pos);
-        h.assertTrue(r.extension==stopped && stopped>0 && stopped<49,"ore mined during placement");
+        until(r,160);
+        h.assertBlockPresent(Blocks.AIR,pos);
+        h.assertTrue(countDrops(r)==1 && r.items.getStackInSlot(1).is(Items.DIAMOND),
+            "did not recover exactly one diamond after the bedrock was removed");
+        h.succeed();
+    }
+
+    @GameTest(template="empty",batch="titan_deploy")
+    public static void wallRollerCollectsOreOnlyAtContactAndWithStorageSpace(GameTestHelper h) {
+        var r=site(h,Direction.NORTH);
+        var ore=PORT.offset(1,4,0);
+        var behind=ore.north();
+        h.setBlock(ore,Blocks.DEEPSLATE_IRON_ORE);
+        h.setBlock(behind,Blocks.DIAMOND_ORE);
+        for(int i=1;i<=r.tier.slots;i++) r.items.setStackInSlot(i,new ItemStack(Items.GRAVEL,64));
+        until(r,44);
+        h.assertBlockPresent(Blocks.DEEPSLATE_IRON_ORE,ore);
+        for(int i=0;i<60 && r.state!=Rig.State.CLEARING;i++) tick(r,1);
+        h.assertTrue(r.state==Rig.State.CLEARING,"wall frame did not strike the ore");
+        h.assertBlockPresent(Blocks.DEEPSLATE_IRON_ORE,ore);
+        tick(r,20);
+        h.assertTrue(r.state==Rig.State.FULL,"roller did not wait for storage space");
+        h.assertBlockPresent(Blocks.DEEPSLATE_IRON_ORE,ore);
+        r.items.setStackInSlot(1,ItemStack.EMPTY);
+        until(r,160);
+        h.assertBlockPresent(Blocks.AIR,ore);
+        h.assertBlockPresent(Blocks.DIAMOND_ORE,behind);
+        var drop=r.items.getStackInSlot(1);
+        h.assertTrue(drop.is(Items.RAW_IRON) && drop.getCount()==1 && r.index==0,
+            "lost or duplicated the ore drop or excavated beyond the frame");
         h.succeed();
     }
 

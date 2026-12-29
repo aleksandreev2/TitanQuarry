@@ -64,7 +64,7 @@ public final class UpgradeTests {
         var p=h.makeMockSurvivalPlayer();
         p.setPos(r.getBlockPos().getCenter());
         var panel=new Panel(1,p.getInventory(),r);
-        for(String id:List.of("turbine","economizer","armor","separator","fortune","silk")) {
+        for(String id:List.of("turbine","economizer","armor","separator","fortune","silk","side_drill")) {
             var key=ResourceLocation.fromNamespaceAndPath("titan",id);
             var recipe=h.getLevel().getRecipeManager().byKey(key).orElse(null);
             h.assertTrue(recipe!=null,"missing upgrade recipe: "+id);

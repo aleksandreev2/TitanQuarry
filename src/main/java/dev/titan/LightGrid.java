@@ -60,17 +60,18 @@ final class LightGrid extends SavedData {
             && level.setBlock(p,Titan.LIGHT.get().defaultBlockState(),FLAGS));
     }
 
-    // The carriage stays one cell inside the lamp rows. Move just its light between cuts.
+    // Each carriage stays clear of stationary lamps and the other carriage.
     void follow(ServerLevel level,Rig rig,int index) {
-        var old=rig.mobileLight;
-        var next=carriage(rig,index);
-        if(next.equals(old)) return;
-        var owner=rig.getBlockPos();
+        rig.mobileLight=move(level,rig.getBlockPos(),rig.mobileLight,carriage(rig,index));
+        rig.sideLight=move(level,rig.getBlockPos(),rig.sideLight,rig.side.lamp(rig));
+    }
+
+    private BlockPos move(ServerLevel level,BlockPos owner,BlockPos old,BlockPos next) {
+        if(Objects.equals(next,old)) return old;
         var owned=rigs.get(owner);
         boolean moved=old!=null && owned!=null && owned.remove(old);
         if(moved) unclaim(level,old);
-        rig.mobileLight=install(level,next) ? next : null;
-        if(rig.mobileLight!=null) {
+        if(next!=null && install(level,next)) {
             if(owned==null) {
                 owned=new HashSet<>();
                 rigs.put(owner,owned);
@@ -79,15 +80,18 @@ final class LightGrid extends SavedData {
                 claim(next);
                 moved=true;
             }
-        } else if(moved && owned.isEmpty()) {
-            rigs.remove(owner);
+        } else {
+            next=null;
+            if(moved && owned.isEmpty()) rigs.remove(owner);
         }
         if(moved) setDirty();
+        return next;
     }
 
     void update(ServerLevel level,Rig rig,int stage,int index,boolean refresh) {
         var owner=rig.getBlockPos();
         rig.mobileLight=null;
+        rig.sideLight=null;
         if (stage==0) { release(level,owner); return; }
         var wanted=new HashSet<BlockPos>();
         boolean wall=rig.dig().getAxis().isHorizontal();
@@ -105,6 +109,8 @@ final class LightGrid extends SavedData {
         }
         var mobile=stage==3 ? carriage(rig,index) : null;
         if (mobile!=null) wanted.add(mobile);
+        var sideLamp=stage==3 ? rig.side.lamp(rig) : null;
+        if(sideLamp!=null) wanted.add(sideLamp);
         var old=rigs.getOrDefault(owner,Set.of());
         for (var it=wanted.iterator();it.hasNext();) {
             var p=it.next();
@@ -112,6 +118,7 @@ final class LightGrid extends SavedData {
             if (!install(level,p)) it.remove();
         }
         if(mobile!=null && wanted.contains(mobile)) rig.mobileLight=mobile;
+        if(sideLamp!=null && wanted.contains(sideLamp)) rig.sideLight=sideLamp;
         if (old.equals(wanted)) return;
         if(wanted.isEmpty()) rigs.remove(owner);
         else rigs.put(owner,wanted);

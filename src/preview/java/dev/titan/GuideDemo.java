@@ -21,7 +21,7 @@ final class GuideDemo {
         if(player.getItemInHand(hand).is(Titan.GUIDE.get())) rendered=event.getArm();
     }
     private static final String[] PAGES={"start","shaft","tunnel","bounds","fuel","storage","pause","stops","hammer",
-        "mechanic","repair","titan","super","colossus","creative","modules","tablet","beer","treat"};
+        "mechanic","repair","titan","super","colossus","creative","modules","tablet","side_drill","beer","treat"};
     private static void click(Minecraft mc,int x,int y) {
         var s=mc.screen;
         int w=s instanceof TitanSettingsScreen ? 306 : 312;
@@ -67,14 +67,14 @@ final class GuideDemo {
             int i=(t-45)/5;
             if(!(mc.screen instanceof GuideScreen)) throw new AssertionError("Lost book at "+i);
             shot(mc,PAGES[i]);
-            if(PAGES[i].equals("tablet")) click(mc,96,90); // Output icon in the live recipe.
+            if(PAGES[i].equals("tablet") || PAGES[i].equals("side_drill")) click(mc,96,90); // Live recipe output.
             else if(i+1<PAGES.length) click(mc,258,204);
         }
-        if(t==128) {
-            shot(mc,"tablet-recipe");
+        if(t==128 || t==133) {
+            shot(mc,t==128 ? "tablet-recipe" : "side-drill-recipe");
             click(mc,160,115); // Verify the full workshop grid accepts ingredient selection.
             click(mc,270,20);
-            if(!(mc.screen instanceof GuideScreen)) throw new AssertionError("Lost tablet page");
+            if(!(mc.screen instanceof GuideScreen)) throw new AssertionError("Lost guide page at "+t);
             click(mc,258,204);
         }
         if(t==146) click(mc,194,20);

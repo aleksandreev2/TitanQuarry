@@ -2,9 +2,10 @@ package dev.titan.client;
 
 import dev.titan.PathPlan;
 import dev.titan.LampLayout;
+import dev.titan.Upgrade;
 
 /** Local +X is right, -Z follows the rails, -Y always points into the rock. */
-abstract class Machine extends Drive {
+abstract class Machine extends SideCarriage {
     PathPlan.Head travellingHead;
     final void draw(int width,int index,float phase,float open,float spin,boolean active) {
         if (open<=0) return;
@@ -14,6 +15,7 @@ abstract class Machine extends Drive {
         float depth=-(head.y()+.5f);
         float axle=2.58f*rise-depth*lower;
         perimeter(open,span,axle*135,spin,active);
+        if(!wall && !ceiling && fitted(Upgrade.SIDE_DRILL)) sideCarriage(width,open);
         if (open<=.48f) return;
 
         float guides=ease(open,.48f,.69f);
@@ -104,7 +106,9 @@ abstract class Machine extends Drive {
     }
 
     private void lamps(int side,float span,float length) {
+        boolean sideOpening=sideTop>0 && sideDirection==(side<0 ? 0 : 2);
         for (int pos=1;pos<=length+.5f;pos+=LampLayout.STEP) {
+            if(sideOpening && pos>=sideTop && pos<sideTop+2*span-1) continue;
             if (pos>21 && length-pos>12 && Math.abs(pos-cameraDepth)>30) continue;
             float power=ease(length-pos,-.50f,0);
             if (power<.01f) continue;
