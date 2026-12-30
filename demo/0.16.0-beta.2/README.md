@@ -1,6 +1,6 @@
 # TitanQuarry · One Shaft, Two Drills
 
-[![A TitanQuarry drill above a forest mine at sunset](TitanQuarry-Poster.jpg)](https://aleksandreev2.github.io/TitanQuarry/#trailer)
+[![A quarry unfolds, drills down and cuts a side tunnel](../../docs/media/trailer-preview.gif)](https://aleksandreev2.github.io/TitanQuarry/#trailer)
 
 **[Watch the gameplay trailer](https://aleksandreev2.github.io/TitanQuarry/#trailer)** · 38 seconds · 1080p · 30 fps · English titles
 
