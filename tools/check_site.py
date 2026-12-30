@@ -17,10 +17,29 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
+            # Changing clips cancels the previous media stream mid-transfer.
+            if not self.path.endswith(".mp4"):
+                raise
+
 
 def check(page, base):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
+    video = page.locator("video")
+    page.goto(base + "#trailer")
+    assert video.get_attribute("src") == "media/trailer.mp4", "The public link must open the trailer"
+    assert page.locator("#trailer video").is_visible()
+    assert video.evaluate("v => v.paused && v.currentTime === 0 && !v.muted && !v.loop")
+    assert (ROOT / "docs" / video.get_attribute("poster")).is_file()
+    if video.evaluate("v => v.canPlayType('video/mp4; codecs=\"avc1.64002a, mp4a.40.2\"')"):
+        page.get_by_role("button", name="Play trailer").click()
+        page.wait_for_function("document.querySelector('video').currentTime > 0")
+        assert video.evaluate("v => !v.muted && v.duration > 38 && v.duration < 39")
+
     page.goto(base + "?item=side_drill#recipes")
     assert page.locator("#item").inner_text() == "Side Drill"
     assert page.locator("video").evaluate("video => video.paused")
@@ -34,6 +53,7 @@ def check(page, base):
     for tab in page.locator("#shots button").all():
         media = tab.get_attribute("data-media")
         tab.click()
+        assert page.locator('#shots [aria-pressed="true"]').get_attribute("data-media") == media
         if media.endswith(".mp4"):
             assert page.locator("video").get_attribute("src") == "media/" + media
             for link in page.locator(".recording a").all():
@@ -41,6 +61,11 @@ def check(page, base):
         else:
             assert page.locator(".recording").is_hidden()
         assert (ROOT / "docs/media" / media).is_file()
+
+    page.goto(base + "?item=side_drill#trailer")
+    page.locator('#shots [data-media="trailer.mp4"][aria-pressed="true"]').wait_for()
+    assert video.is_visible() and video.evaluate("v => v.paused && !v.muted && !v.loop")
+    assert page.locator("#item").inner_text() == "Side Drill"
 
     recipes = {}
     for path in (ROOT / "src/main/resources/data/titan/recipes").glob("*.json"):
@@ -52,6 +77,7 @@ def check(page, base):
     assert page.evaluate("grids") == recipes
     for lang in ("en", "es", "hy", "ru"):
         page.select_option("#lang", lang)
+        assert video.get_attribute("aria-label") == page.locator('#shots [aria-pressed="true"]').inner_text()
         assert str(len(recipes)) in page.locator("#all").inner_text()
         seen = []
         for group in page.locator("[data-group]").all():

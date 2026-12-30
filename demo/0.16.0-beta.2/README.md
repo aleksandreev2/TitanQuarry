@@ -1,8 +1,8 @@
 # TitanQuarry · One Shaft, Two Drills
 
-[![A TitanQuarry drill above a forest mine at sunset](TitanQuarry-Poster.jpg)](https://raw.githubusercontent.com/aleksandreev2/TitanQuarry/develop/demo/0.16.0-beta.2/TitanQuarry-Trailer.mp4)
+[![A TitanQuarry drill above a forest mine at sunset](TitanQuarry-Poster.jpg)](https://aleksandreev2.github.io/TitanQuarry/#trailer)
 
-**[Watch the gameplay trailer](https://raw.githubusercontent.com/aleksandreev2/TitanQuarry/develop/demo/0.16.0-beta.2/TitanQuarry-Trailer.mp4)** · 38 seconds · 1080p · 30 fps · English titles
+**[Watch the gameplay trailer](https://aleksandreev2.github.io/TitanQuarry/#trailer)** · 38 seconds · 1080p · 30 fps · English titles
 
 Watch one block unfold into a working quarry. Follow the main drill down the shaft, then see the side drill cut a tunnel through the wall.
 

@@ -10,7 +10,7 @@
 
 Place one block. Watch the winches spread the rails, the roller clear the ground and the drill take its first cut.
 
-[**Download the mod**](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.16.0-beta.2/TitanQuarry-1.20.1-0.16.0-beta.2.jar) &nbsp; · &nbsp; [Watch the demo](https://aleksandreev2.github.io/TitanQuarry/) &nbsp; · &nbsp; [All 18 recipes](docs/RECIPES.md) &nbsp; · &nbsp; [Player guide](docs/GUIDE.md)
+[**Download the mod**](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.16.0-beta.2/TitanQuarry-1.20.1-0.16.0-beta.2.jar) &nbsp; · &nbsp; [Watch the 38-second trailer](https://aleksandreev2.github.io/TitanQuarry/#trailer) &nbsp; · &nbsp; [All 18 recipes](docs/RECIPES.md) &nbsp; · &nbsp; [Player guide](docs/GUIDE.md)
 
 <!-- Distribution links: replace each pending label with the project page once published. -->
 <sub><a href="https://www.curseforge.com/minecraft/mc-mods/titanquarry">CurseForge</a> · Modrinth — under review</sub>

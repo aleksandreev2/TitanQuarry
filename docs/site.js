@@ -8,6 +8,7 @@ const platformUrls = {
 const languages = {
   en: {
     pending:'under review', language:'Language',
+    trailer:'Trailer', playTrailer:'Play trailer',
     recording:'Open video (MP4)', backup:'Backup on GitHub',
     banner:'The mechanic raises a mug beside a working quarry',
     recipes:'Recipes', guide:'Field guide', download:'Download mod', how:'How to install',
@@ -21,6 +22,7 @@ const languages = {
   },
   ru: {
     pending:'на проверке', language:'Язык',
+    trailer:'Трейлер', playTrailer:'Смотреть трейлер',
     recording:'Открыть видео (MP4)', backup:'Копия на GitHub',
     banner:'Механик поднимает кружку рядом с работающим карьером',
     recipes:'Рецепты', guide:'Справочник', download:'Скачать мод', how:'Как установить',
@@ -34,6 +36,7 @@ const languages = {
   },
   es: {
     pending:'en revisión', language:'Idioma',
+    trailer:'Tráiler', playTrailer:'Ver tráiler',
     recording:'Ver el vídeo (MP4)', backup:'Copia en GitHub',
     banner:'El mecánico levanta una jarra junto a una cantera en funcionamiento',
     recipes:'Recetas', guide:'Manual', download:'Descargar el mod', how:'Instalación',
@@ -47,6 +50,7 @@ const languages = {
   },
   hy: {
     pending:'ստուգման փուլում', language:'Լեզու',
+    trailer:'Թրեյլեր', playTrailer:'Դիտել թրեյլերը',
     recording:'Դիտել տեսանյութը (MP4)', backup:'Պատճենը GitHub-ում',
     banner:'Մեխանիկը բարձրացնում է գավաթը աշխատող քարհանքի կողքին',
     recipes:'Բաղադրատոմսեր', guide:'Ուղեցույց', download:'Ներբեռնել մոդը', how:'Ինչպես տեղադրել',
@@ -73,13 +77,14 @@ let id = route.searchParams.get('item')
 if (!Object.hasOwn(grids,id)) id = 'mini_quarry'
 let group = Object.keys(groups).find(key => groups[key].includes(id))
 const video = $('video'), still = $('still')
+const trailer = $('shots').querySelector('[data-label="trailer"]')
+const startTrailer = $('play-trailer')
+const poster = video.getAttribute('poster')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const play = () => video.play().catch(() => { video.controls = true })
-if (!reduced.matches) {
-  // Open on the first motion of the winches, keeping the full recording on the timeline.
-  video.currentTime = 3.3
-  play()
-}
+startTrailer.hidden = false
+startTrailer.onclick = play
+video.addEventListener('play', () => { startTrailer.hidden = true })
 reduced.addEventListener('change',e => { if (e.matches) video.pause() })
 function describeMedia(){
   const active = $('shots').querySelector('[aria-pressed="true"]')
@@ -98,19 +103,27 @@ function describeMedia(){
     still.src = 'media/'+file
   }
 }
-for(const b of $('shots').children) b.onclick = () => {
+function selectMedia(b, autoplay){
   for(const node of $('shots').children) node.setAttribute('aria-pressed',node===b)
   const file = b.dataset.media
   video.pause()
+  startTrailer.hidden = b !== trailer
   video.hidden = !file.endsWith('.mp4')
   still.hidden = !video.hidden
   if(!video.hidden){
+    video.loop = b !== trailer
+    video.muted = b !== trailer
+    if(b === trailer) video.setAttribute('poster', poster)
+    else video.removeAttribute('poster')
     video.src = 'media/'+file
-    video.removeAttribute('poster')
-    play()
+    if(autoplay) play()
   }
   describeMedia()
 }
+for(const b of $('shots').children) b.onclick = () => selectMedia(b, true)
+window.addEventListener('hashchange', () => {
+  if(location.hash === '#trailer') selectMedia(trailer, false)
+})
 function updateRoute(){
   const url = new URL(location.href)
   url.searchParams.set('lang',lang)

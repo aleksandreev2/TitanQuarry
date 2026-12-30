@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://aleksandreev2.github.io/TitanQuarry/media/mechanic-banner.png">
 <title>TitanQuarry · Forge 1.20.1</title>
 <link rel="icon" href="media/titan-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=0.16.0-beta.2">
+<link rel="stylesheet" href="site.css?v=0.16.0-beta.2-trailer">
 <script defer src="workshop.js?v=0.16.0-beta.2"></script>
-<script defer src="site.js?v=0.16.0-beta.2"></script>
+<script defer src="site.js?v=0.16.0-beta.2-trailer"></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="TitanQuarry">
@@ -35,13 +35,15 @@
       <a class="install" href="#install" data-label="how">How to install</a>
       <div id="platforms"><a href="https://www.curseforge.com/minecraft/mc-mods/titanquarry">CurseForge</a><span>Modrinth — under review</span></div>
     </div>
-    <div class="gallery">
+    <div class="gallery" id="trailer">
       <div class="screen">
-        <video id="video" controls muted playsinline loop preload="metadata" poster="media/quarry.png" src="media/deployment.mp4" aria-label="TitanQuarry"></video>
+        <video id="video" controls playsinline preload="none" poster="media/trailer.jpg" src="media/trailer.mp4" aria-label="TitanQuarry trailer"></video>
+        <button id="play-trailer" hidden><span data-label="playTrailer">Play trailer</span> · 0:38</button>
         <img hidden id="still" alt="">
       </div>
       <div class="tabs" id="shots">
-        <button data-media="deployment.mp4" data-label="deploy" aria-pressed="true">Deployment</button>
+        <button data-media="trailer.mp4" data-label="trailer" aria-pressed="true">Trailer</button>
+        <button data-media="deployment.mp4" data-label="deploy" aria-pressed="false">Deployment</button>
         <button data-media="side-drill.mp4" data-label="side" aria-pressed="false">Side Drill</button>
         <button data-media="industry.mp4" data-label="industry" aria-pressed="false">Machinery</button>
         <button data-media="tunnel.png" data-label="tunnel" aria-pressed="false">Tunnel</button>
@@ -49,8 +51,8 @@
         <button data-media="mechanic.png" data-label="mechanic" aria-pressed="false">Mechanic</button>
       </div>
       <div class="recording">
-        <a href="media/deployment.mp4" data-label="recording">Open video (MP4)</a>
-        <a href="https://raw.githubusercontent.com/aleksandreev2/TitanQuarry/main/docs/media/deployment.mp4" data-label="backup">Backup on GitHub</a>
+        <a href="media/trailer.mp4" data-label="recording">Open video (MP4)</a>
+        <a href="https://raw.githubusercontent.com/aleksandreev2/TitanQuarry/main/docs/media/trailer.mp4" data-label="backup">Backup on GitHub</a>
       </div>
     </div>
   </section>
