@@ -143,6 +143,17 @@ const grids = {
     "iron_ingot",
     "copper_ingot"
   ],
+  "side_drill": [
+    "copper_ingot",
+    "piston",
+    "iron_ingot",
+    "diamond_pickaxe",
+    "iron_block",
+    "redstone",
+    "copper_ingot",
+    "piston",
+    "iron_ingot"
+  ],
   "silk": [
     "slime_ball",
     "gold_ingot",
@@ -225,6 +236,7 @@ const catalog = {
       "tablet": "Titan Tablet",
       "chest_2": "Storage Module ×2",
       "pump": "Drainage Pump",
+      "side_drill": "Side Drill",
       "diamond_block": "Block of Diamond",
       "economizer": "Fuel Saver",
       "redstone_block": "Block of Redstone",
@@ -254,6 +266,7 @@ const catalog = {
       "tablet": "Right-click a core to link it",
       "chest_2": "Quarry stack size ×2",
       "pump": "Drains water and stores lava.",
+      "side_drill": "Cuts a side tunnel underground.",
       "economizer": "Fuel consumption −25%",
       "armor": "Durability loss −40%",
       "chest_3": "Quarry stack size ×3"
@@ -295,6 +308,7 @@ const catalog = {
       "tablet": "Tableta Titán",
       "chest_2": "Módulo de cofre ×2",
       "pump": "Bomba de drenaje",
+      "side_drill": "Taladro lateral",
       "diamond_block": "Bloque de diamante",
       "economizer": "Economizador",
       "redstone_block": "Bloque de redstone",
@@ -324,6 +338,7 @@ const catalog = {
       "tablet": "Clic dcho. en el núcleo para vincular.",
       "chest_2": "Tamaño de pila en el almacén ×2",
       "pump": "Extrae agua y envía la lava al depósito.",
+      "side_drill": "Abre un túnel lateral.",
       "economizer": "Consumo de combustible −25%",
       "armor": "Desgaste −40%",
       "chest_3": "Tamaño de pila en el almacén ×3"
@@ -365,6 +380,7 @@ const catalog = {
       "tablet": "«Տիտան» պլանշետ",
       "chest_2": "Գանձարկղի մոդուլ ×2",
       "pump": "Դրենաժային պոմպ",
+      "side_drill": "Կողային հորատիչ",
       "diamond_block": "Ադամանդե բլոկ",
       "economizer": "Վառելիքի խնայիչ",
       "redstone_block": "Ռեդստունի բլոկ",
@@ -394,6 +410,7 @@ const catalog = {
       "tablet": "Աջ կտտոց միջուկին՝ կապել",
       "chest_2": "Ստակի չափը պահեստում ×2",
       "pump": "Հեռացնում է ջուրը, լավան լցնում է բաքը։",
+      "side_drill": "Կողքից թունել է փորում։",
       "economizer": "Վառելիքի ծախս −25%",
       "armor": "Մաշվածք −40%",
       "chest_3": "Ստակի չափը պահեստում ×3"
@@ -435,6 +452,7 @@ const catalog = {
       "tablet": "Планшет «Титан»",
       "chest_2": "Модуль сундука ×2",
       "pump": "Дренажная помпа",
+      "side_drill": "Боковой бур",
       "diamond_block": "Алмазный блок",
       "economizer": "Экономайзер",
       "redstone_block": "Редстоуновый блок",
@@ -464,6 +482,7 @@ const catalog = {
       "tablet": "ПКМ по ядру привяжет карьер",
       "chest_2": "Размер стака на складе ×2",
       "pump": "Убирает воду. Лава идёт в бак.",
+      "side_drill": "Прокладывает тоннель вбок.",
       "economizer": "Расход топлива −25%",
       "armor": "Износ −40%",
       "chest_3": "Размер стака на складе ×3"

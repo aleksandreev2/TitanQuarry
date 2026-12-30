@@ -4,7 +4,7 @@
 
 ## Installation
 
-Use **Minecraft Java Edition 1.20.1** with **Forge 47.4.32**. Close the game, remove any older TitanQuarry JAR from the profile's `mods` folder, then put `TitanQuarry-1.20.1-0.15.0-rc.5.jar` there. In multiplayer, install the same build on the server and every client.
+Use **Minecraft Java Edition 1.20.1** with **Forge 47.4.32**. Close the game, remove any older TitanQuarry JAR from the profile's `mods` folder, then put `TitanQuarry-1.20.1-0.16.0-beta.2.jar` there. In multiplayer, install the same build on the server and every client.
 
 The mod follows Minecraft's language setting. English, Russian, Spanish and Armenian are available. Other languages fall back to English.
 
@@ -73,6 +73,8 @@ Press **Pause** and Shift-click a module in your inventory to install it. Shift-
 With a base stack size of 64, a ×5 module holds 320 items per slot. Click to take one normal stack, or Shift-click to take as much as fits. Empty any excess before removing the module.
 
 ### Side Drill
+
+[Interactive recipe](https://aleksandreev2.github.io/TitanQuarry/?item=side_drill#recipes) · [Watch the drill at work](https://aleksandreev2.github.io/TitanQuarry/media/side-drill.mp4)
 
 Pause a downward quarry, install the module and click **Off** above the quarry name. The button cycles through **Left**, **Forward**, **Right**, **Back** and **Off** as seen from the controls looking across the shaft. Press **Start**. Changing the direction starts a new tunnel.
 

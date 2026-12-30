@@ -6,24 +6,34 @@
 
 **English** · [Russian](docs/ru.md) · [Spanish](docs/es.md) · [Armenian](docs/hy.md)
 
-**Minecraft Java 1.20.1** &nbsp; / &nbsp; **Forge 47.4.32** &nbsp; / &nbsp; **0.15.0-rc.5**
+**Minecraft Java 1.20.1** &nbsp; / &nbsp; **Forge 47.4.32** &nbsp; / &nbsp; **0.16.0-beta.2**
 
 Place one block. Watch the winches spread the rails, the roller clear the ground and the drill take its first cut.
 
-[**Download the mod**](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.5/TitanQuarry-1.20.1-0.15.0-rc.5.jar) &nbsp; · &nbsp; [Watch the demo](https://aleksandreev2.github.io/TitanQuarry/) &nbsp; · &nbsp; [All 18 recipes](docs/RECIPES.md) &nbsp; · &nbsp; [Player guide](docs/GUIDE.md)
+[**Download the mod**](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.16.0-beta.2/TitanQuarry-1.20.1-0.16.0-beta.2.jar) &nbsp; · &nbsp; [Watch the demo](https://aleksandreev2.github.io/TitanQuarry/) &nbsp; · &nbsp; [All 18 recipes](docs/RECIPES.md) &nbsp; · &nbsp; [Player guide](docs/GUIDE.md)
 
 <!-- Distribution links: replace each pending label with the project page once published. -->
-<sub>Modrinth · CurseForge — under review</sub>
+<sub><a href="https://www.curseforge.com/minecraft/mc-mods/titanquarry">CurseForge</a> · Modrinth — under review</sub>
 
 [![TitanQuarry deploying on a stone terrace in Minecraft, clearing rock as the roller advances, then lowering the drill](docs/media/deploy.gif)](https://aleksandreev2.github.io/TitanQuarry/)
 
-[Play the 12-second capture](https://aleksandreev2.github.io/TitanQuarry/media/deployment.mp4) · [Download MP4 from GitHub](https://raw.githubusercontent.com/aleksandreev2/TitanQuarry/main/docs/media/deployment.mp4) · [Still frame](demo/0.15.0-rc.3/deploy-open.png) · [Release notes](https://github.com/aleksandreev2/TitanQuarry/releases/tag/v0.15.0-rc.5)
+[Play the 12-second capture](https://aleksandreev2.github.io/TitanQuarry/media/deployment.mp4) · [Download MP4 from GitHub](https://raw.githubusercontent.com/aleksandreev2/TitanQuarry/main/docs/media/deployment.mp4) · [Still frame](demo/0.15.0-rc.3/deploy-open.png) · [Release notes](https://github.com/aleksandreev2/TitanQuarry/releases/tag/v0.16.0-beta.2)
 
 </div>
 
+## One shaft, two drills
+
+**New in Beta 2** · Fit a Side Drill to a downward quarry. While the main drill descends, the second one cuts a horizontal tunnel up to 128 blocks long. A 5 × 5 shaft gives you a 5 × 5 tunnel.
+
+| [Watch the Side Drill cut through stone](https://aleksandreev2.github.io/TitanQuarry/media/side-drill.mp4) | [The drive assembly with Photon shaders](docs/media/side-drill-photon.png) |
+| --- | --- |
+| [![Rotating drill head cutting into the wall of the shaft](docs/media/side-drill.png)](https://aleksandreev2.github.io/TitanQuarry/media/side-drill.mp4) | ![Rear view of the Side Drill gearbox under Photon lighting](docs/media/side-drill-photon.png) |
+
+[Craft the Side Drill](https://aleksandreev2.github.io/TitanQuarry/?item=side_drill#recipes) · [Choose a direction and check the roof](docs/GUIDE.md#side-drill)
+
 ## Your first quarry
 
-Install [Forge for 1.20.1](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html) and put the [TitanQuarry JAR](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.5/TitanQuarry-1.20.1-0.15.0-rc.5.jar) in your profile’s `mods` folder. Remove older copies. Use the same build on the server and every client. This is a **release candidate**. Back up your world first.
+Install [Forge for 1.20.1](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html) and put the [TitanQuarry JAR](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.16.0-beta.2/TitanQuarry-1.20.1-0.16.0-beta.2.jar) in your profile’s `mods` folder. Remove older copies. Use the same build on the server and every client. **Back up your world before trying this beta.**
 
 | Mini Titan &nbsp; · &nbsp; 5 × 5 | What to bring |
 | --- | --- |

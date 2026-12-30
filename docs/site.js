@@ -1,33 +1,32 @@
 const $ = id => document.getElementById(id)
 // Enable each page once moderators approve it and the signed-out link works.
 // https://modrinth.com/mod/titanquarry
-// https://www.curseforge.com/minecraft/mc-mods/titanquarry
 const platformUrls = {
   Modrinth: '',
-  CurseForge: ''
+  CurseForge: 'https://www.curseforge.com/minecraft/mc-mods/titanquarry'
 }
 const languages = {
   en: {
     pending:'under review', language:'Language',
-    recording:'Open deployment video (MP4)', backup:'Backup on GitHub',
+    recording:'Open video (MP4)', backup:'Backup on GitHub',
     banner:'The mechanic raises a mug beside a working quarry',
     recipes:'Recipes', guide:'Field guide', download:'Download mod', how:'How to install',
-    lead:'Place one core and watch a quarry unfold. Dig down, tunnel into a cliff or drill straight up.',
-    deploy:'Deployment', industry:'Machinery', tunnel:'Tunnel', drill:'Drill', mechanic:'Mechanic',
-    workshop:'Crafting workshop', all:'All 17 recipes', machines:'Quarries', gear:'Equipment', upgrades:'Upgrades', storage:'Storage',
+    lead:'Place one core and watch a quarry unfold. Add a Side Drill to carve a tunnel while the main drill digs down.',
+    deploy:'Deployment', side:'Side Drill', industry:'Machinery', tunnel:'Tunnel', drill:'Drill', mechanic:'Mechanic',
+    workshop:'Crafting workshop', all:'All 18 recipes', machines:'Quarries', gear:'Equipment', upgrades:'Upgrades', storage:'Storage',
     hint:'Choose an ingredient to highlight its slots.', slots:'storage slots',
-    setup:'Back up your world before testing this release candidate. Install Forge for Minecraft Java 1.20.1, close the game and put the JAR in the mods folder. Remove any older build. Use the same version on the server and all clients.',
+    setup:'Back up your world before testing this beta. Install Forge for Minecraft Java 1.20.1, close the game and put the JAR in the mods folder. Remove any older build. Use the same version on the server and all clients.',
     first:'Press L for the field guide. Try the Mini Titan on open ground away from buildings. The frame clears terrain as it unfolds, before you start the drill. Two pieces of coal cover the first 5 × 5 layer.',
     license:'Non-commercial license', disclaimer:'Unofficial Minecraft mod. Neither approved by nor affiliated with Mojang or Microsoft.', issues:'Report an issue'
   },
   ru: {
     pending:'на проверке', language:'Язык',
-    recording:'Открыть видео развёртывания (MP4)', backup:'Копия на GitHub',
+    recording:'Открыть видео (MP4)', backup:'Копия на GitHub',
     banner:'Механик поднимает кружку рядом с работающим карьером',
     recipes:'Рецепты', guide:'Справочник', download:'Скачать мод', how:'Как установить',
-    lead:'Поставь ядро и смотри, как разворачивается карьер. Копай шахту, прокладывай тоннель или бури вверх.',
-    deploy:'Развёртывание', industry:'Механизмы', tunnel:'Тоннель', drill:'Бур', mechanic:'Механик',
-    workshop:'Мастерская', all:'Все 17 рецептов', machines:'Карьеры', gear:'Снаряжение', upgrades:'Улучшения', storage:'Хранилище',
+    lead:'Поставь ядро и смотри, как разворачивается карьер. Установи боковой бур, чтобы он прокладывал тоннель, пока основной углубляет шахту.',
+    deploy:'Развёртывание', side:'Боковой бур', industry:'Механизмы', tunnel:'Тоннель', drill:'Бур', mechanic:'Механик',
+    workshop:'Мастерская', all:'Все 18 рецептов', machines:'Карьеры', gear:'Снаряжение', upgrades:'Улучшения', storage:'Хранилище',
     hint:'Выбери ингредиент, чтобы подсветить его ячейки.', slots:'ячеек добычи',
     setup:'Перед проверкой этой предварительной версии сохрани копию мира. Установи Forge для Minecraft Java 1.20.1, закрой игру и положи JAR в папку mods. Удали старую версию мода. На сервере и всех клиентах нужна одна версия.',
     first:'Нажми L для доступа к справочнику. Поставь Мини-Титан подальше от построек. Рама расчищает путь во время раскрытия, ещё до запуска бура. Двух кусков угля хватит на первый слой 5 × 5.',
@@ -35,12 +34,12 @@ const languages = {
   },
   es: {
     pending:'en revisión', language:'Idioma',
-    recording:'Ver el despliegue (MP4)', backup:'Copia en GitHub',
+    recording:'Ver el vídeo (MP4)', backup:'Copia en GitHub',
     banner:'El mecánico levanta una jarra junto a una cantera en funcionamiento',
     recipes:'Recetas', guide:'Manual', download:'Descargar el mod', how:'Instalación',
-    lead:'Coloca un núcleo y observa cómo se despliega la cantera. Excava un pozo, abre un túnel o perfora hacia arriba.',
-    deploy:'Despliegue', industry:'Maquinaria', tunnel:'Túnel', drill:'Taladro', mechanic:'Mecánico',
-    workshop:'Taller de fabricación', all:'Las 17 recetas', machines:'Canteras', gear:'Equipo', upgrades:'Mejoras', storage:'Almacén',
+    lead:'Coloca un núcleo y observa cómo se despliega la cantera. Añade un taladro lateral para abrir un túnel mientras el principal excava el pozo.',
+    deploy:'Despliegue', side:'Taladro lateral', industry:'Maquinaria', tunnel:'Túnel', drill:'Taladro', mechanic:'Mecánico',
+    workshop:'Taller de fabricación', all:'Las 18 recetas', machines:'Canteras', gear:'Equipo', upgrades:'Mejoras', storage:'Almacén',
     hint:'Elige un ingrediente para resaltar sus casillas.', slots:'casillas de almacén',
     setup:'Guarda una copia de tu mundo antes de probar esta versión preliminar. Instala Forge para Minecraft Java 1.20.1, cierra el juego y coloca el JAR en la carpeta mods. Retira la versión anterior. Usa la misma versión en el servidor y en todos los clientes.',
     first:'Pulsa L para abrir el manual. Coloca el Minititán lejos de edificios. El armazón despeja el terreno al desplegarse, antes de arrancar el taladro. Dos unidades de carbón bastan para la primera capa de 5 × 5.',
@@ -48,12 +47,12 @@ const languages = {
   },
   hy: {
     pending:'ստուգման փուլում', language:'Լեզու',
-    recording:'Դիտել բացման տեսանյութը (MP4)', backup:'Պատճենը GitHub-ում',
+    recording:'Դիտել տեսանյութը (MP4)', backup:'Պատճենը GitHub-ում',
     banner:'Մեխանիկը բարձրացնում է գավաթը աշխատող քարհանքի կողքին',
     recipes:'Բաղադրատոմսեր', guide:'Ուղեցույց', download:'Ներբեռնել մոդը', how:'Ինչպես տեղադրել',
-    lead:'Տեղադրիր միջուկը և տես, թե ինչպես է բացվում քարհանքը։ Փորիր հորան, թունել բացիր ժայռի մեջ կամ հորատիր դեպի վեր։',
-    deploy:'Բացում', industry:'Մեխանիզմներ', tunnel:'Թունել', drill:'Հորատիչ', mechanic:'Մեխանիկ',
-    workshop:'Արհեստանոց', all:'Բոլոր 17 բաղադրատոմսերը', machines:'Քարհանքեր', gear:'Սարքավորումներ', upgrades:'Բարելավումներ', storage:'Պահեստ',
+    lead:'Տեղադրիր միջուկը և տես, թե ինչպես է բացվում քարհանքը։ Տեղադրիր կողային հորատիչը, որ այն թունել փորի, մինչ հիմնական հորատիչը խորացնում է հորանը։',
+    deploy:'Բացում', side:'Կողային հորատիչ', industry:'Մեխանիզմներ', tunnel:'Թունել', drill:'Հորատիչ', mechanic:'Մեխանիկ',
+    workshop:'Արհեստանոց', all:'Բոլոր 18 բաղադրատոմսերը', machines:'Քարհանքեր', gear:'Սարքավորումներ', upgrades:'Բարելավումներ', storage:'Պահեստ',
     hint:'Ընտրիր բաղադրիչը՝ դրա վանդակները տեսնելու համար։', slots:'պահեստի վանդակ',
     setup:'Այս նախնական տարբերակը փորձելուց առաջ պահուստավորիր աշխարհդ։ Տեղադրիր Forge-ը Minecraft Java 1.20.1-ի համար, փակիր խաղը և JAR ֆայլը դիր mods պանակում։ Հեռացրու հին տարբերակը։ Սերվերում և բոլոր խաղացողների մոտ տարբերակը պետք է նույնը լինի։',
     first:'Սեղմիր L՝ ուղեցույցը բացելու համար։ Մինի Տիտանը տեղադրիր շենքերից հեռու։ Բացվելիս շրջանակը մաքրում է տարածքը դեռ նախքան հորատիչի գործարկումը։ Երկու կտոր ածուխը բավական է առաջին 5 × 5 շերտի համար։',
@@ -63,7 +62,7 @@ const languages = {
 const groups = {
   machines:['mini_quarry','quarry','super_quarry','colossus'],
   gear:['tablet','hammer','beer'],
-  upgrades:['pump','turbine','economizer','armor','separator','fortune','silk'],
+  upgrades:['side_drill','pump','turbine','economizer','armor','separator','fortune','silk'],
   storage:['chest_2','chest_3','chest_5']
 }
 const tiers = {mini_quarry:[5,9],quarry:[15,27],super_quarry:[21,54],colossus:[33,108]}
@@ -84,6 +83,13 @@ if (!reduced.matches) {
 reduced.addEventListener('change',e => { if (e.matches) video.pause() })
 function describeMedia(){
   const active = $('shots').querySelector('[aria-pressed="true"]')
+  const links = document.querySelector('.recording')
+  links.hidden = video.hidden
+  if (!video.hidden) {
+    const [watch, backup] = links.querySelectorAll('a')
+    watch.href = 'media/'+active.dataset.media
+    backup.href = 'https://raw.githubusercontent.com/aleksandreev2/TitanQuarry/main/docs/media/'+active.dataset.media
+  }
   video.setAttribute('aria-label',active.textContent)
   still.alt = active.textContent
   if(!still.hidden){

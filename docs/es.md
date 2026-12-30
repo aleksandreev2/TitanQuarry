@@ -4,14 +4,13 @@
 
 [English](../README.md) · [Русский](ru.md) · [Español](es.md) · [Հայերեն](hy.md)
 
-**Minecraft Java 1.20.1 · Forge 47.4.32 · 0.15.0-rc.5**
+**Minecraft Java 1.20.1 · Forge 47.4.32 · 0.16.0-beta.2**
 
 Coloca un solo bloque y observa cómo se despliegan los raíles de la cantera. El rodillo dentado despeja el terreno a medida que avanza. Después, el taladro puede excavar un pozo o abrir un túnel en la roca.
 
-[Descargar el mod (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.5/TitanQuarry-1.20.1-0.15.0-rc.5.jar) · [Ver todas las recetas en español](https://aleksandreev2.github.io/TitanQuarry/?lang=es#recipes)
+[Descargar el mod (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.16.0-beta.2/TitanQuarry-1.20.1-0.16.0-beta.2.jar) · [Las 18 recetas en español](https://aleksandreev2.github.io/TitanQuarry/?lang=es#recipes)
 
-<!-- Distribution links: replace each pending label with the project page once published. -->
-<sub>Modrinth · CurseForge — en revisión</sub>
+<sub><a href="https://www.curseforge.com/minecraft/mc-mods/titanquarry">CurseForge</a> · Modrinth — en revisión</sub>
 
 ![El rodillo despeja el paso y el taladro empieza a excavar](media/deploy.gif)
 
@@ -42,6 +41,12 @@ El Minititán excava un área fija de **5 × 5 bloques**. Coloca los materiales 
 3. **Comprueba los límites.** Haz clic derecho en el núcleo y pulsa **Límites**. Durante 45 segundos verás el contorno turquesa de la primera capa y un cuadrado dorado sobre el primer bloque.
 4. **Enciende el taladro.** Vuelve a abrir el panel, pon carbón o un cubo con lava en **Combustible** y pulsa **Iniciar**.
 5. **Recoge lo extraído.** Usa **Mayús + clic izquierdo** en el panel o coloca un cofre junto al núcleo para recoger los materiales automáticamente.
+
+## Dos taladros en un mismo pozo
+
+El [taladro lateral](https://aleksandreev2.github.io/TitanQuarry/?lang=es&item=side_drill#recipes) abre un túnel de hasta 128 bloques de largo mientras el principal sigue bajando. Si el pozo es de 5 × 5, el túnel mide 5 bloques de ancho y 5 de alto.
+
+Pulsa **Pausar** e instala el módulo. Usa el botón **Apagado** situado sobre el nombre de la cantera para elegir la dirección y pulsa **Iniciar**. El taladro espera hasta que dos capas de roca cubran todo el ancho de la entrada y queden cuatro bloques libres por debajo.
 
 ## Cuando la cantera necesita ayuda
 

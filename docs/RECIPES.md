@@ -128,7 +128,7 @@ Applies Silk Touch to mined blocks.
 | --- | --- |
 | <img src="recipes/side_drill.png" width="368" alt="Top and bottom rows, Copper Ingot, Piston, Iron Ingot. Middle row, Diamond Pickaxe, Block of Iron, Redstone Dust."> | 2 × Copper Ingot<br>2 × Piston<br>2 × Iron Ingot<br>1 × Diamond Pickaxe<br>1 × Block of Iron<br>1 × Redstone Dust |
 
-[Choose the tunnel direction](GUIDE.md#side-drill) while the quarry is paused.
+[Highlight the ingredients](https://aleksandreev2.github.io/TitanQuarry/?item=side_drill#recipes) · [Choose the tunnel direction](GUIDE.md#side-drill)
 
 ## Storage modules
 

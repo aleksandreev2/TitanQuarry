@@ -43,7 +43,7 @@ This opens a fresh test world, checks frame clearance and drilling, writes
 `run/deploy-*.png` and exits. Replace `-Pdeploy` with `-Pslope` for uneven terrain,
 `-Pflood` for drainage, `-Pintro` for onboarding or `-Plocales` for translations.
 
-Use `-Pworkshop` instead of `-Pdeploy` to capture the 17 live recipe grids
+Use `-Pworkshop` instead of `-Pdeploy` to capture the 18 live recipe grids
 from the in-game workshop as `run/workshop-*.png`.
 
 For a 12-second deployment capture, append `-Precord`. Leave the window at
@@ -53,11 +53,11 @@ For a 12-second deployment capture, append `-Precord`. Leave the window at
 
 Edit [the drill emblem](media/titan-logo.svg) and [the Mechanic banner](media/mechanic-banner.svg) directly in SVG. The site uses the vectors. Forge needs a square PNG, and the repository and link previews use a wide PNG.
 
-With Python, Playwright and its Chromium browser installed, run these commands from the project root to refresh both exports.
+With Python, Playwright and its Chromium browser installed, run `python tools/check_site.py` to verify the download URL, gallery links and interactive recipes against the mod. To refresh both artwork exports, run the following commands from the project root.
 
 ```sh
 python tools/export_brand.py logo
 python tools/export_brand.py banner --output docs/media/mechanic-banner.png
 ```
 
-After publishing on Modrinth or CurseForge, set the corresponding HTTPS project URL in `platformUrls` in [site.js](site.js). Replace the matching pending label under the download links in the [README](../README.md) and the [Russian](ru.md), [Spanish](es.md) and [Armenian](hy.md) versions.
+After publishing on Modrinth, set its HTTPS project URL in `platformUrls` in [site.js](site.js). Replace the matching pending label under the download links in the [README](../README.md) and the [Russian](ru.md), [Spanish](es.md) and [Armenian](hy.md) versions.

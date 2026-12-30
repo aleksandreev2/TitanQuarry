@@ -4,14 +4,13 @@
 
 [English](../README.md) · **Русский** · [Español](es.md) · [Հայերեն](hy.md)
 
-**Minecraft Java 1.20.1 · Forge 47.4.32 · 0.15.0-rc.5**
+**Minecraft Java 1.20.1 · Forge 47.4.32 · 0.16.0-beta.2**
 
 Поставь ядро на землю, стену или потолок. Лебёдки раздвинут рельсы, зубчатый вал освободит путь для рамы, а после запуска бур начнёт копать шахту или тоннель.
 
-[Скачать мод (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.15.0-rc.5/TitanQuarry-1.20.1-0.15.0-rc.5.jar) · [Посмотреть все рецепты](https://aleksandreev2.github.io/TitanQuarry/?lang=ru#recipes) · [Подробное руководство](../GUIDE.ru.md)
+[Скачать мод (.jar)](https://github.com/aleksandreev2/TitanQuarry/releases/download/v0.16.0-beta.2/TitanQuarry-1.20.1-0.16.0-beta.2.jar) · [Все 18 рецептов](https://aleksandreev2.github.io/TitanQuarry/?lang=ru#recipes) · [Подробное руководство](../GUIDE.ru.md)
 
-<!-- Distribution links: replace each pending label with the project page once published. -->
-<sub>Modrinth · CurseForge — на проверке</sub>
+<sub><a href="https://www.curseforge.com/minecraft/mc-mods/titanquarry">CurseForge</a> · Modrinth — на проверке</sub>
 
 ![Как раскрывается и начинает работу карьер](media/deploy.gif)
 
@@ -37,6 +36,12 @@
 2. Нажми ПКМ по ядру и выбери **«Границы»**. Бирюзовая рамка покажет первый слой, золотой квадрат отметит первый блок.
 3. Положи два угля в золотую ячейку и нажми **«Запуск»**. Этого хватит на первый слой 5 × 5. Сундук вплотную к ядру будет забирать добычу.
 4. Открой книгу или нажми **L**, чтобы посмотреть обучение Механика, рецепты и настройки.
+
+## Шахта и тоннель одновременно
+
+Пока основной бур копает вниз, [боковой бур](https://aleksandreev2.github.io/TitanQuarry/?lang=ru&item=side_drill#recipes) прокладывает тоннель длиной до 128 блоков. Если шахта размером 5 × 5, то и тоннель будет 5 блоков в ширину и 5 в высоту.
+
+Нажми **«Пауза»** и установи модуль. Кнопкой **«Выкл.»** над названием карьера выбери направление и нажми **«Запуск»**. Бур начнёт работу, когда два слоя породы закроют вход сверху по всей ширине, а основной бур пройдёт ещё четыре блока ниже входа.
 
 ## Улучшения и ремонт
 

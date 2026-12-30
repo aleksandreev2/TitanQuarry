@@ -28,6 +28,7 @@ h1{font-size:clamp(45px,5.54vw,80px);margin:14px 0 19px;letter-spacing:-.06em}
 .install{display:inline-block;font-size:14px;margin-top:12px}
 #platforms,.recording{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}
 #platforms{margin-top:14px;color:var(--faint)}
+.recording[hidden]{display:none}
 .recording{justify-content:space-between;padding:11px 16px;border-top:1px solid var(--rule)}
 #banner{display:block;width:100%;height:auto}
 .gallery{min-width:0;background:var(--panel);border:1px solid var(--rule);box-shadow:0 12px 32px #0004}
